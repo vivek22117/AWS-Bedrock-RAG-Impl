@@ -1,0 +1,64 @@
+name: New Release with Tag
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - closed
+
+jobs:
+  create-release-tag:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get release label
+        id: release-label
+        uses: actions-ecosystem/action-release-label@v1
+        with:
+          label_prefix: 'release:'
+
+      - name: Set default release label
+        shell: bash
+        run: |
+          BUMP_LEVEL=${{ steps.release-label.outputs.level }}
+          if [ -z $BUMP_LEVEL ]
+          then
+            BUMP_LEVEL=minor
+          fi
+          echo "BUMP_LEVEL=$BUMP_LEVEL" >> $GITHUB_ENV
+
+      - name: Get latest tag
+        id: get-latest-tag
+        uses: actions-ecosystem/action-get-latest-tag@v1
+        with:
+          semver_only: true
+          initial_version: 0.0.1
+          with_initial_version: true
+
+      - name: Bump version
+        id: bump-semver
+        uses: actions-ecosystem/action-bump-semver@v1
+        with:
+          current_version: ${{ steps.get-latest-tag.outputs.tag }}
+          level: ${{ env.BUMP_LEVEL }}
+
+      - name: Push tag
+        uses: actions-ecosystem/action-push-tag@v1
+        with:
+          tag: ${{ steps.bump-semver.outputs.new_version }}
+          message: '${{ steps.bump-semver.outputs.new_version }}: PR #${{ github.event.pull_request.number }} ${{ github.event.pull_request.title }}'
+
+
+      - name: Create PULL_REQUEST file for release
+        shell: bash
+        run: |
+          echo ${{ github.event.pull_request.number }} > PULL_REQUEST
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.bump-semver.outputs.new_version }}
+          files: PULL_REQUEST
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}

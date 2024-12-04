@@ -1,0 +1,22 @@
+name: Remove approved/deploy labels on new PRs
+
+on:
+  pull_request:
+
+jobs:
+  remove-approved-label:
+    name: 'Remove label'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Remove Approved Label'
+        uses: buildsville/add-remove-label@v2.0.1
+        with:
+          token: ${{secrets.GITHUB_TOKEN}}
+          label: APPROVED
+          type: remove
+      - name: 'Remove Deploy Label'
+        uses: buildsville/add-remove-label@v2.0.1
+        with:
+          token: ${{secrets.GITHUB_TOKEN}}
+          label: DEPLOY
+          type: remove
