@@ -1,0 +1,36 @@
+name: Rebase Develop Branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  rebase-develop:
+    name: 'rebase develop on main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 'Checkout master'
+        uses: actions/checkout@master
+        with:
+          ref: main
+          token: "${{ secrets.USER_TOKEN_GITHUB_ACTIONS }}"
+
+      - name: 'get recent commit hash'
+        id: get-commit-hash
+        run: |
+          HASH=$(git log -n 1 --pretty=format:"%H")
+          echo "hash=${HASH}" >> $GITHUB_OUTPUT
+
+      - name: 'checkout develop'
+        uses: actions/checkout@master
+        with:
+          ref: develop
+          token: "${{ secrets.USER_TOKEN_GITHUB_ACTIONS }}"
+
+      - name: 'perform rebase onto main and push changes.'
+        run: |
+          git rebase --onto ${{ steps.get-commit-hash.outputs.hash }}
+          git push origin --force
+        env:
+          GITHUB_TOKEN: "${{ secrets.USER_TOKEN_GITHUB_ACTIONS }}"
