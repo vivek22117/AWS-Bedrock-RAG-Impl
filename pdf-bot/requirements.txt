@@ -1,0 +1,7 @@
+#pip install 
+langchain 
+langchain_community 
+langchain_text_splitters 
+boto3 
+fastapi 
+mangum
