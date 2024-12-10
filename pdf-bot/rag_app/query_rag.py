@@ -72,7 +72,7 @@ def query_rag(query_text: str) -> QueryResponse:
         sources=sources
     )
 
-# Entry point: If the script is run directly, execute the following block.
-if __name__ == "__main__":
-    # Example query: Ask a question to the RAG system and print the response.
-    query_rag("How much does a landing page cost to develop?")
+# # Entry point: If the script is run directly, execute the following block.
+# if __name__ == "__main__":
+#     # Example query: Ask a question to the RAG system and print the response.
+#     query_rag("How much does a landing page cost to develop?")
