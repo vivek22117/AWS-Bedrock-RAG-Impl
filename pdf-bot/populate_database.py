@@ -9,7 +9,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter  # For split
 from langchain.schema.document import Document  # Schema for representing documents.
 from langchain_community.vectorstores import Chroma  # Chroma is used as a vector database.
 
-from rag_app.get_embedding_function import get_embedding_function  # Function to generate embeddings.
+from rag_app.get_embedding_function import get_embedding_function 
 import logging  
 
 logger = logging.getLogger()
@@ -147,5 +147,5 @@ def clear_database():
         logging.warning(f"No database found at {CHROMA_PATH} to clear.")  # Log if no database exists.
 
 
-if __name__ == "__main__":
-    main()  # Run the script's main function when executed directly.
+# if __name__ == "__main__":
+#     main()  # Run the script's main function when executed directly.
