@@ -4,8 +4,8 @@
 import logging
 from langchain_community.vectorstores import Chroma  # Chroma is a vector database.
 import shutil  # Provides functions to copy files and directories.
-import sys  # Access system-specific parameters and functions.
-import os  # Interact with the operating system environment.
+import sys  
+import os  
 from get_embedding_function import get_embedding_function  # Function to generate embeddings for Chroma.
 
 # Configure logging
@@ -13,7 +13,7 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 # Path to the Chroma database. Can be overridden by the CHROMA_PATH environment variable.
-CHROMA_PATH = os.environ.get("CHROMA_PATH", "data/chroma")
+CHROMA_PATH = os.environ.get("CHROMA_PATH", "../src/data/chroma")
 
 # Flag to check if the script is running in an AWS Lambda runtime using a container image.
 IS_USING_IMAGE_RUNTIME = bool(os.environ.get("IS_USING_IMAGE_RUNTIME", False))
