@@ -1,0 +1,60 @@
+import logging  
+from rag_app.query_model import QueryModel  
+from rag_app.query_rag import query_rag  
+
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+
+def handler(event, context):
+    """
+    AWS Lambda handler function.
+    Parses the incoming event, processes the query using the RAG model, 
+    and updates the corresponding item in the database.
+    """
+    # Deserialize the event into a QueryModel object.
+    query_item = QueryModel(**event)
+    logging.info(f"Processing query: {query_item.query_text}")  # Log the received query.
+
+    # Invoke the RAG model to process the query.
+    invoke_rag(query_item)
+
+
+def invoke_rag(query_item: QueryModel):
+    """
+    Invokes the RAG model with the provided query text, processes the response,
+    and updates the query item in the database.
+    """
+    # Query the RAG model with the input text.
+    rag_response = query_rag(query_item.query_text)
+
+    # Update the query item with the RAG response.
+    query_item.answer_text = rag_response.response_text
+    query_item.sources = rag_response.sources
+    query_item.is_complete = True
+    query_item.put_item()  # Save the updated item back to the database.
+
+    # Log the success of the update.
+    logging.info(f"✅ Item updated successfully: {query_item}")
+    return query_item
+
+
+def main():
+    """
+    Main function for local testing.
+    Demonstrates invoking the RAG model with a sample query.
+    """
+    logging.info("Running example RAG call.")  # Log the start of the example run.
+
+    # Create a test query item.
+    query_item = QueryModel(
+        query_text="How long does an e-commerce system take to build?"
+    )
+
+    # Invoke the RAG model and log the response.
+    response = invoke_rag(query_item)
+    logging.info(f"Received response: {response}")
+
+
+# if __name__ == "__main__":
+#     # Entry point for local testing.
+#     main()
