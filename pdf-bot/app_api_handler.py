@@ -2,6 +2,7 @@
 #FastAPI application and Lambda integration
 #This file contains the FastAPI app that provides the API for interacting with the system.
 #app_api_handler.py
+import logging 
 import os
 import uvicorn
 import boto3
@@ -18,6 +19,9 @@ WORKER_LAMBDA_NAME = os.environ.get("WORKER_LAMBDA_NAME", None)
 app = FastAPI()
 handler = Mangum(app)  # Entry point for AWS Lambda.
 
+# Configure logging
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
 
 class SubmitQueryRequest(BaseModel):
     query_text: str
@@ -68,7 +72,7 @@ def invoke_worker(query: QueryModel):
         Payload=json.dumps(payload),
     )
 
-    print(f"✅ Worker Lambda invoked: {response}")
+    logging.info(f"✅ Worker Lambda invoked: {response}")
 
 
 if __name__ == "__main__":

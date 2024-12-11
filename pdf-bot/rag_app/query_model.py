@@ -1,11 +1,11 @@
 #This file defines the QueryModel class, which manages queries in DynamoDB.
-
-
 #query_model.py
+
 import os
 import time
 import uuid
 import boto3
+import logging
 from pydantic import BaseModel, Field
 from typing import List, Optional
 from botocore.exceptions import ClientError
@@ -13,6 +13,9 @@ from botocore.exceptions import ClientError
 
 TABLE_NAME = os.environ.get("TABLE_NAME")     #add table name
 
+# Configure logging
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
 
 class QueryModel(BaseModel):
     query_id: str = Field(default_factory=lambda: uuid.uuid4().hex)
@@ -31,9 +34,9 @@ class QueryModel(BaseModel):
         item = self.as_ddb_item()
         try:
             response = QueryModel.get_table().put_item(Item=item)
-            print(response)
+            logging.info(f"Response : {response}")
         except ClientError as e:
-            print("ClientError", e.response["Error"]["Message"])
+            logging.info("ClientError", e.response["Error"]["Message"])
             raise e
 
     def as_ddb_item(self):
@@ -45,7 +48,7 @@ class QueryModel(BaseModel):
         try:
             response = cls.get_table().get_item(Key={"query_id": query_id})
         except ClientError as e:
-            print("ClientError", e.response["Error"]["Message"])
+            logging.info("ClientError", e.response["Error"]["Message"])
             return None
 
         if "Item" in response:
