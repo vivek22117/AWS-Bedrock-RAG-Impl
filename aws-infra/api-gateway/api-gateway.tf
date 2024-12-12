@@ -94,7 +94,7 @@ resource "aws_api_gateway_resource" "post_dd_sol_rag_api_resource" {
   rest_api_id = aws_api_gateway_rest_api.dd_sol_rag_rest_api.id
   parent_id   = aws_api_gateway_rest_api.dd_sol_rag_rest_api.root_resource_id
 
-  path_part = var.post_dd_sol_rag_path
+  path_part = var.post_rag_request_path
 }
 
 
@@ -146,28 +146,28 @@ resource "aws_api_gateway_integration" "dd_sol_rag_api_integration" {
 }
 
 ##########################################################
-#            POST API for Resume Upload                  #
+#            POST API for doc Upload                  #
 ##########################################################
-resource "aws_api_gateway_resource" "post_resume_upload_resource" {
+resource "aws_api_gateway_resource" "post_doc_upload_resource" {
   rest_api_id = aws_api_gateway_rest_api.dd_sol_rag_rest_api.id
   parent_id   = aws_api_gateway_rest_api.dd_sol_rag_rest_api.root_resource_id
 
-  path_part = var.post_resume_upload_path
+  path_part = var.post_pdf_upload_path
 }
 
 
-resource "aws_api_gateway_method" "resume_upload_api_method_POST" {
+resource "aws_api_gateway_method" "doc_upload_api_method_POST" {
   rest_api_id = aws_api_gateway_rest_api.dd_sol_rag_rest_api.id
-  resource_id = aws_api_gateway_resource.post_resume_upload_resource.id
+  resource_id = aws_api_gateway_resource.post_doc_upload_resource.id
 
   http_method   = "POST"
   authorization = "NONE"
 }
 
-resource "aws_api_gateway_method_settings" "post_resume_upload_enable_logging" {
+resource "aws_api_gateway_method_settings" "post_doc_upload_enable_logging" {
   rest_api_id = aws_api_gateway_rest_api.dd_sol_rag_rest_api.id
   stage_name  = aws_api_gateway_deployment.dd_sol_rag_api_deployment.stage_name
-  method_path = "${aws_api_gateway_resource.post_resume_upload_resource.path_part}/${aws_api_gateway_method.resume_upload_api_method_POST.http_method}"
+  method_path = "${aws_api_gateway_resource.post_doc_upload_resource.path_part}/${aws_api_gateway_method.doc_upload_api_method_POST.http_method}"
 
   settings {
     metrics_enabled    = true
@@ -177,12 +177,12 @@ resource "aws_api_gateway_method_settings" "post_resume_upload_enable_logging" {
 }
 
 
-resource "aws_api_gateway_method_response" "post_resume_upload_api_method_response_200" {
-  depends_on = [aws_api_gateway_method.resume_upload_api_method_POST]
+resource "aws_api_gateway_method_response" "post_doc_upload_api_method_response_200" {
+  depends_on = [aws_api_gateway_method.doc_upload_api_method_POST]
 
   rest_api_id = aws_api_gateway_rest_api.dd_sol_rag_rest_api.id
-  resource_id = aws_api_gateway_resource.post_resume_upload_resource.id
-  http_method = aws_api_gateway_method.resume_upload_api_method_POST.http_method
+  resource_id = aws_api_gateway_resource.post_doc_upload_resource.id
+  http_method = aws_api_gateway_method.doc_upload_api_method_POST.http_method
   status_code = "200"
 
   response_parameters = {
@@ -190,10 +190,10 @@ resource "aws_api_gateway_method_response" "post_resume_upload_api_method_respon
   }
 }
 
-resource "aws_api_gateway_integration" "resume_upload_api_integration" {
+resource "aws_api_gateway_integration" "doc_upload_api_integration" {
   rest_api_id = aws_api_gateway_rest_api.dd_sol_rag_rest_api.id
-  resource_id = aws_api_gateway_resource.post_resume_upload_resource.id
-  http_method = aws_api_gateway_method.resume_upload_api_method_POST.http_method
+  resource_id = aws_api_gateway_resource.post_doc_upload_resource.id
+  http_method = aws_api_gateway_method.doc_upload_api_method_POST.http_method
 
   type                    = "AWS_PROXY"
   integration_http_method = "POST"
@@ -273,7 +273,7 @@ resource "aws_api_gateway_deployment" "dd_sol_rag_api_deployment" {
   triggers = {
     redeployment = sha1(jsonencode([aws_api_gateway_resource.post_dd_sol_rag_api_resource.id, aws_api_gateway_method.dd_sol_rag_api_method_POST.id,
       aws_api_gateway_integration.dd_sol_rag_api_integration.id, aws_lambda_permission.dd_sol_rag_execution_permission_policy.id,
-      aws_api_gateway_resource.post_resume_upload_resource.id, aws_api_gateway_method.resume_upload_api_method_POST.id, aws_api_gateway_integration.resume_upload_api_integration.id,]))
+      aws_api_gateway_resource.post_doc_upload_resource.id, aws_api_gateway_method.doc_upload_api_method_POST.id, aws_api_gateway_integration.doc_upload_api_integration.id,]))
   }
 
   lifecycle {

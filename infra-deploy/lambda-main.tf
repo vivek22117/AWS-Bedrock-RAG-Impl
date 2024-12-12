@@ -17,26 +17,21 @@ module "course_reg_api_processor" {
   lambda_runtime           = var.lambda_runtime
 
   lambda_env_variables = {
-    ENVIRONMENT             = var.environment
-    REGION                  = var.default_region
-    TZ                      = "Asia/Kolkata"
-    PINPOINT_APPLICATION_ID = "4ca20362f6e849f2a2ae62338296bc1a"
-    BRAND_NAME              = "DD Edu"
-    OTP_SESSION_DB          = module.course_reg_otp_login_table.dynamo_db_name
-    USER_DETAILS_DB         = module.course_reg_table.dynamo_db_name
-    BROCHURE_S3             = "prod-course-reg-data-${data.aws_caller_identity.current.account_id}-${var.default_region}"
+    ENVIRONMENT     = var.environment
+    REGION          = var.default_region
+    TZ              = "Asia/Kolkata"
+    RESEARCH_DOC_S3 = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
   }
 
-  lambda_package_s3_bucket     = aws_s3_object.course_reg_api_package.bucket
-  lambda_package_s3_bucket_key = aws_s3_object.course_reg_api_package.key
+  lambda_package_s3_bucket     = aws_s3_object.dd_sol_rag_api_package.bucket
+  lambda_package_s3_bucket_key = aws_s3_object.dd_sol_rag_api_package.key
   lambda_sourcecode_hash       = data.archive_file.lambda_source_package.output_base64sha256
 
   log_group_retention_in_days = var.log_group_retention_in_days
   lambda_policy_template_doc  = var.lambda_policy_template_doc
-  course_reg_data_bucket      = "prod-course-reg-data-${data.aws_caller_identity.current.account_id}-${var.default_region}"
 
   template_var_config = {
-    package_s3_bucket = aws_s3_object.course_reg_api_package.bucket
+    package_s3_bucket = aws_s3_object.dd_sol_rag_api_package.bucket
   }
 
   lambda_layers                  = var.lambda_layers
@@ -46,7 +41,6 @@ module "course_reg_api_processor" {
   dead_letter_config             = var.dead_letter_config
   reserved_concurrent_executions = var.reserved_concurrent_executions
 
-  candidate_details_dynamodb_arn = module.course_reg_table.dynamo_db_arn
-  otp_session_dynamodb_table_arn = module.course_reg_otp_login_table.dynamo_db_arn
-  dd_sol_rag_data_bucket         = ""
+  dd_sol_rag_data_bucket           = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
+  urs_request_details_dynamodb_arn = module.rag_user_request_table.dynamo_db_arn
 }

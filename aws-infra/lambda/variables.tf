@@ -129,16 +129,9 @@ variable "dd_sol_rag_data_bucket" {
 }
 
 #####============================DynamoDB Table Variables========================================#####
-variable "candidate_details_dynamodb_arn" {
+variable "urs_request_details_dynamodb_arn" {
   type        = string
-  description = "user details dynamoDB table arn"
-  default     = null
-}
-
-variable "otp_session_dynamodb_table_arn" {
-  type        = string
-  description = "user session details dynamoDB table arn"
-  default     = null
+  description = "user request dynamoDB table arn"
 }
 
 #####===============Local variables==================#####
