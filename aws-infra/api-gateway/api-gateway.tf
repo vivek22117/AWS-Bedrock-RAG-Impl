@@ -296,22 +296,3 @@ resource "aws_api_gateway_usage_plan" "dd_sol_rag_api_usage_plan" {
   }
 }
 
-
-//#####################
-//# SSL custom domain #
-//#####################
-//
-//data "aws_acm_certificate" "api" {
-//  domain = var.domain_name
-//}
-//
-//resource "aws_api_gateway_domain_name" "api" {
-//  domain_name     = var.domain_name
-//  certificate_arn = data.aws_acm_certificate.api.arn
-//}
-//
-//resource "aws_api_gateway_base_path_mapping" "api" {
-//  api_id      = aws_api_gateway_rest_api.rsvp_subscriber_api.id
-//  stage_name  = aws_api_gateway_deployment.rsvp_api_deployment.stage_name
-//  domain_name = aws_api_gateway_domain_name.api.domain_name
-//}
