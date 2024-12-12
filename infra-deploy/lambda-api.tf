@@ -43,7 +43,6 @@ module "rag_api_processor" {
   reserved_concurrent_executions = var.reserved_concurrent_executions
 
   dd_sol_rag_data_bucket           = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
-  urs_request_details_dynamodb_arn = 
-
+  urs_request_details_dynamodb_arn = module.rag_user_request_table.dynamo_db_arn
 }
 
