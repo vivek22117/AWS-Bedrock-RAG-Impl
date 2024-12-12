@@ -1,21 +1,22 @@
-#This file defines the QueryModel class, which manages queries in DynamoDB.
-#query_model.py
+# This file defines the QueryModel class, which manages queries in DynamoDB.
+# query_model.py
 
+import logging
 import os
 import time
 import uuid
-import boto3
-import logging
-from pydantic import BaseModel, Field
 from typing import List, Optional
+
+import boto3
 from botocore.exceptions import ClientError
+from pydantic import BaseModel, Field
 
-
-TABLE_NAME = os.environ.get("TABLE_NAME")     #add table name
+TABLE_NAME = os.environ.get("TABLE_NAME")  # add table name
 
 # Configure logging
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
+
 
 class QueryModel(BaseModel):
     query_id: str = Field(default_factory=lambda: uuid.uuid4().hex)
