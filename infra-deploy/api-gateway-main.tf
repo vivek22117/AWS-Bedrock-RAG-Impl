@@ -8,9 +8,6 @@ module "course_reg_api" {
   common_tags    = var.common_tags
   component_name = var.component_name
 
-  rag_api_processor_lambda_function_name = module.rag_api_processor.lambda_fun_name
-  rag_api_processor_lambda_function_uri  = module.rag_api_processor.lambda_invoke_arn
-
   gateway_template_var_config = {}
   gateway_policy_template_doc = var.gateway_policy_template_doc
 
