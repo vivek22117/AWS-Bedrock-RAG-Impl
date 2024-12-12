@@ -30,10 +30,11 @@ data "template_file" "lambda_policy_template" {
   template = file("${path.module}/${var.lambda_policy_template_doc}")
 
   vars = merge(var.template_var_config, {
-    candidate_details_dynamodb_arn : var.candidate_details_dynamodb_arn
-    course_reg_data_bucket : var.dd_sol_rag_data_bucket
+    urs_request_details_dynamodb_arn = var.urs_request_details_dynamodb_arn,
+    course_reg_data_bucket           = var.dd_sol_rag_data_bucket
   })
 }
+
 
 resource "aws_iam_policy" "lambda_policy" {
   name        = "${var.environment}-${var.component_name}"
