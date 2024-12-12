@@ -1,16 +1,16 @@
-
-#This file will load, split, and vectorize documents, storing them in Chroma.
+# This file will load, split, and vectorize documents, storing them in Chroma.
 
 import argparse  # For parsing command-line arguments.
-import os  
+import logging
+import os
 import shutil  # For high-level file operations like deleting directories.
-from langchain_community.document_loaders import PyPDFDirectoryLoader  # For loading PDFs from a directory.
-from langchain_text_splitters import RecursiveCharacterTextSplitter  # For splitting text into manageable chunks.
-from langchain.schema.document import Document  # Schema for representing documents.
-from langchain_community.vectorstores import Chroma  # Chroma is used as a vector database.
 
-from rag_app.get_embedding_function import get_embedding_function 
-import logging  
+from langchain.schema.document import Document  # Schema for representing documents.
+from langchain_community.document_loaders import PyPDFDirectoryLoader  # For loading PDFs from a directory.
+from langchain_community.vectorstores import Chroma  # Chroma is used as a vector database.
+from langchain_text_splitters import RecursiveCharacterTextSplitter  # For splitting text into manageable chunks.
+
+from rag_app.get_embedding_function import get_embedding_function
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
@@ -145,7 +145,6 @@ def clear_database():
         logging.info(f"Database at {CHROMA_PATH} cleared.")  # Log that the database was cleared.
     else:
         logging.warning(f"No database found at {CHROMA_PATH} to clear.")  # Log if no database exists.
-
 
 # if __name__ == "__main__":
 #     main()  # Run the script's main function when executed directly.

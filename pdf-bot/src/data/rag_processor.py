@@ -1,9 +1,11 @@
-import logging  
-from rag_app.query_model import QueryModel  
-from rag_app.query_rag import query_rag  
+import logging
+
+from rag_app.query_model import QueryModel
+from rag_app.query_rag import query_rag
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
+
 
 def handler(event, context):
     """
@@ -53,7 +55,6 @@ def main():
     # Invoke the RAG model and log the response.
     response = invoke_rag(query_item)
     logging.info(f"Received response: {response}")
-
 
 # if __name__ == "__main__":
 #     # Entry point for local testing.

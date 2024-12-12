@@ -1,18 +1,18 @@
-
-#FastAPI application and Lambda integration
-#This file contains the FastAPI app that provides the API for interacting with the system.
-#app_api_handler.py
-import logging 
-import os
-import uvicorn
-import boto3
+# FastAPI application and Lambda integration
+# This file contains the FastAPI app that provides the API for interacting with the system.
+# app_api_handler.py
 import json
+import logging
+import os
+
+import boto3
+import uvicorn
 from fastapi import FastAPI
 from mangum import Mangum
 from pydantic import BaseModel
+
 from rag_app.query_model import QueryModel
 from rag_app.query_rag import query_rag
-
 
 WORKER_LAMBDA_NAME = os.environ.get("WORKER_LAMBDA_NAME", None)
 
@@ -22,6 +22,7 @@ handler = Mangum(app)  # Entry point for AWS Lambda.
 # Configure logging
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
+
 
 class SubmitQueryRequest(BaseModel):
     query_text: str
