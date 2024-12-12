@@ -63,7 +63,7 @@
         "dynamodb:UpdateItem"
       ],
       "Resource": [
-        "${candidate_details_dynamodb_arn}"
+        "${urs_request_details_dynamodb_arn}"
       ]
     },
     {
