@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from mangum import Mangum
 from pydantic import BaseModel
 
-from rag_app.query_model import QueryModel
+from query_model import QueryModel
 from rag_app.query_rag import query_rag
 
 WORKER_LAMBDA_NAME = os.environ.get("RAG_PROCESSOR_LAMBDA_NAME", None)
