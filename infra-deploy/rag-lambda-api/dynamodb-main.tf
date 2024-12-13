@@ -2,7 +2,7 @@
 #     User session details table  implementation         #
 ##########################################################
 module "rag_user_request_table" {
-  source = "../aws-infra/dynamo-db"
+  source = "../../aws-infra/dynamo-db"
 
   common_tags    = var.common_tags
   component_name = "dd-sol-rag-usr-request"
