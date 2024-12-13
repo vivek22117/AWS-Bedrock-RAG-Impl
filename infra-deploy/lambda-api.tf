@@ -21,7 +21,7 @@ module "rag_api_processor" {
     REGION          = var.default_region
     TZ              = "Asia/Kolkata"
     RESEARCH_DOC_S3 = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
-    RAG_PROCESSOR_LAMBDA_NAME = module.rag_processor.lambda_fun_name
+    RAG_PROCESSOR_LAMBDA_NAME = module.rag_api_processor.lambda_fun_name
   }
 
   lambda_package_s3_bucket     = aws_s3_object.dd_sol_rag_api_package.bucket
@@ -43,5 +43,6 @@ module "rag_api_processor" {
   reserved_concurrent_executions = var.reserved_concurrent_executions
 
   dd_sol_rag_data_bucket           = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
+  urs_request_details_dynamodb_arn = module.rag_user_request_table.dynamo_db_arn
 }
 

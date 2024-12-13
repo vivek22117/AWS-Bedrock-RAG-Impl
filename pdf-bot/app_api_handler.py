@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from rag_app.query_model import QueryModel
 from rag_app.query_rag import query_rag
 
-WORKER_LAMBDA_NAME = os.environ.get("WORKER_LAMBDA_NAME", None)
+WORKER_LAMBDA_NAME = os.environ.get("RAG_PROCESSOR_LAMBDA_NAME", None)
 
 app = FastAPI()
 handler = Mangum(app)  # Entry point for AWS Lambda.
