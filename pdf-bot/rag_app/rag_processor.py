@@ -1,7 +1,7 @@
 import logging
 
-from rag_app.query_model import QueryModel
-from rag_app.query_rag import query_rag
+from query_model import QueryModel
+from query_rag import query_rag
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
