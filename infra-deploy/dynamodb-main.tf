@@ -23,5 +23,5 @@ module "rag_user_request_table" {
   ]
 
   ttl_enabled                   = true
-  ttl_attribute_name            = "ExpiresAt"
+  ttl_attribute_name            = "expiry"
 }
