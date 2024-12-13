@@ -17,7 +17,7 @@ on:
 
 env:
   tf_version: '1.5.7'
-  tf_working_dir_app: './infra-deploy/'
+  tf_working_dir_app: './infra-deploy/app-ecr'
   app_dir: './pdf-bot/'
   aws_region: 'ap-south-1'
   environment: ${{ github.event.inputs.env }}

@@ -1,7 +1,7 @@
 import logging
-
 from query_model import QueryModel
 from query_rag import query_rag
+from helper import create_expiry
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
@@ -33,6 +33,7 @@ def invoke_rag(query_item: QueryModel):
     query_item.answer_text = rag_response.response_text
     query_item.sources = rag_response.sources
     query_item.is_complete = True
+    new_query.expiry = create_expiry()
     query_item.put_item()  # Save the updated item back to the database.
 
     # Log the success of the update.

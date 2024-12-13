@@ -1,7 +1,7 @@
 module "rag_processor" {
   depends_on = [
   ]
-  source = "../aws-infra/lambda"
+  source = "../../aws-infra/lambda"
 
   environment = var.environment
   common_tags = var.common_tags

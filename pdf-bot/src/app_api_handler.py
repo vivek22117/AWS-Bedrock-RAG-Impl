@@ -4,12 +4,13 @@
 import json
 import logging
 import os
-
 import boto3
 import uvicorn
 from fastapi import FastAPI
 from mangum import Mangum
 from pydantic import BaseModel
+from helper import create_expiry
+
 
 from query_model import QueryModel
 from rag_app.query_rag import query_rag
@@ -54,6 +55,7 @@ def submit_query_endpoint(request: SubmitQueryRequest) -> QueryModel:
         new_query.answer_text = query_response.response_text
         new_query.sources = query_response.sources
         new_query.is_complete = True
+        new_query.expiry = create_expiry()
         new_query.put_item()
 
     return new_query

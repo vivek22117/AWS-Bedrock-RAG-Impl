@@ -25,6 +25,7 @@ class QueryModel(BaseModel):
     answer_text: Optional[str] = None
     sources: List[str] = Field(default_factory=list)
     is_complete: bool = False
+    expiry: str
 
     @classmethod
     def get_table(cls: "QueryModel") -> boto3.resource:

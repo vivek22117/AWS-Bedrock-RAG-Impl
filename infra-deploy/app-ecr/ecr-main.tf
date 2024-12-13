@@ -2,7 +2,7 @@
 #        RAG API Module Implementation             #
 ####################################################
 module "rag_api_ecr_resources" {
-  source = "../aws-infra/ecr-infra"
+  source = "../../aws-infra/ecr-infra"
 
   default_region = var.default_region
   common_tags    = var.common_tags

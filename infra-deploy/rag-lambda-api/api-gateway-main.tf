@@ -2,7 +2,7 @@ module "course_reg_api" {
   depends_on = [
   ]
 
-  source = "../aws-infra/api-gateway"
+  source = "../../aws-infra/api-gateway"
 
   environment    = var.environment
   common_tags    = var.common_tags
