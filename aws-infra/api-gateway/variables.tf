@@ -12,7 +12,7 @@ variable "environment" {
 variable "component_name" {
   type        = string
   description = "Component name for resources"
-  default = "course-reg"
+  default = "dd-sol-rag"
 }
 
 ##########=========API Paths=================#########
