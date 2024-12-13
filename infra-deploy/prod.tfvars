@@ -1,4 +1,9 @@
 component_name           = "dd-sol-rag"
+
+enabled   = true
+repo_name = "dd-sol-rag"
+max_image_count = 5
+
 description              = "Lambda function to process DD-Sol rag impl apis"
 processor_lambda_timeout = 90
 processor_lambda_memory  = 384
