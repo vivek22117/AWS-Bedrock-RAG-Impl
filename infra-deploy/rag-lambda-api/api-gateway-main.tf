@@ -1,4 +1,4 @@
-module "course_reg_api" {
+module "rag_api" {
   depends_on = [
   ]
 

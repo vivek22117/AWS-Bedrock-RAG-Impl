@@ -1,5 +1,6 @@
 module "rag_processor" {
   depends_on = [
+    module.rag_user_request_table
   ]
   source = "../../aws-infra/lambda"
 

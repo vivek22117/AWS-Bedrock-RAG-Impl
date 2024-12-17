@@ -3,6 +3,9 @@
 ##########################################################
 module "rag_api_processor" {
   depends_on = [
+    module.rag_api,
+    module.rag_api_processor,
+    module.rag_user_request_table
   ]
   source = "../../aws-infra/lambda"
 
