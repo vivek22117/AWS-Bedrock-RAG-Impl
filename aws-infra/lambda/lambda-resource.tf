@@ -5,8 +5,10 @@ resource "aws_lambda_function" "lambda_processor" {
   function_name = "${var.environment}-${var.component_name}-processor"
   description   = var.description
 
-  role    = aws_iam_role.lambda_instance_role.arn
-  handler = var.processor_lambda_handler
+  role         = aws_iam_role.lambda_instance_role.arn
+
+  package_type = "Image"
+  image_uri    = var.lambda_image_uri
 
   memory_size = var.processor_lambda_memory
   timeout     = var.processor_lambda_timeout

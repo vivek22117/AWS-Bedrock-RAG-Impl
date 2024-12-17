@@ -21,3 +21,13 @@ data "terraform_remote_state" "dd_sol_rag_acm_cert_arn" {
     region = var.default_region
   }
 }
+
+data "terraform_remote_state" "dd_sol_rag_ecr_image_uri" {
+  backend = "s3"
+
+  config = {
+    bucket = "${var.environment}-tfstate-${data.aws_caller_identity.current.account_id}-${var.default_region}"
+    key    = "state/${var.environment}/dd-sol-rag-ecr/terraform.tfstate"
+    region = var.default_region
+  }
+}

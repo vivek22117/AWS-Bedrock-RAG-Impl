@@ -32,5 +32,5 @@ output "user_details_dynamo_db_name" {
 }
 
 output "rest_api_id" {
-  value       = module.course_reg_api.rest_api_id
+  value = module.course_reg_api.rest_api_id
 }

@@ -1,4 +1,4 @@
-component_name           = "dd-sol-rag"
+component_name = "dd-sol-rag"
 
 description              = "Lambda function to process DD-Sol rag impl apis"
 processor_lambda_timeout = 90
@@ -22,8 +22,8 @@ vpc_config                     = null
 #########################################
 #      API Gateway config               #
 #########################################
-gateway_policy_template_doc     = "policy-doc/gateway-policy.json"
-gateway_template_var_config     = {}
+gateway_policy_template_doc = "policy-doc/gateway-policy.json"
+gateway_template_var_config = {}
 
 domain            = "doubledigit-solutions.com"
 alternate_domains = "rag-api.doubledigit-solutions.com"
