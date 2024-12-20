@@ -1,6 +1,6 @@
 locals {
   # Relative paths change if this configuration is
-  lambda_src_path          = "${path.module}/../pdf-bot"
+  lambda_src_path = "${path.module}/../pdf-bot"
 }
 
 ##########################################################

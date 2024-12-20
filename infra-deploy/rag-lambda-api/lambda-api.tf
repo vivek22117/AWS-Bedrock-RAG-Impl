@@ -3,6 +3,9 @@
 ##########################################################
 module "rag_api_processor" {
   depends_on = [
+    module.rag_api,
+    module.rag_api_processor,
+    module.rag_user_request_table
   ]
   source = "../../aws-infra/lambda"
 
@@ -15,12 +18,14 @@ module "rag_api_processor" {
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
   lambda_runtime           = var.lambda_runtime
+  lambda_image_uri         = "${data.terraform_remote_state.dd_sol_rag_ecr_image_uri.outputs.ecr_registry_url}:latest"
 
   lambda_env_variables = {
-    ENVIRONMENT     = var.environment
-    REGION          = var.default_region
-    TZ              = "Asia/Kolkata"
-    RESEARCH_DOC_S3 = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
+    ENVIRONMENT               = var.environment
+    REGION                    = var.default_region
+    LOG_LEVEL                 = "DEBUG"
+    TZ                        = "Asia/Kolkata"
+    RESEARCH_DOC_S3           = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
     RAG_PROCESSOR_LAMBDA_NAME = module.rag_api_processor.lambda_fun_name
   }
 

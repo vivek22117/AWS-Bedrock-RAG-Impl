@@ -21,6 +21,11 @@ variable "description" {
   description = "Lambda description"
 }
 
+variable "lambda_image_uri" {
+  type = string
+  description = "AWS ECR repo URI holding lambda image"
+}
+
 variable "processor_lambda_handler" {
   type        = string
   description = "Lambda handler name"
