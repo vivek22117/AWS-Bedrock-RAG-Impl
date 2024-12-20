@@ -1,7 +1,12 @@
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'rag_app')))
+
 import logging
 from query_model import QueryModel
 from rag_app.query_rag import query_rag
 from helper import create_expiry
+
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
