@@ -1,6 +1,6 @@
 import logging
 from query_model import QueryModel
-from query_rag import query_rag
+from rag_app.query_rag import query_rag
 from helper import create_expiry
 
 logger = logging.getLogger()
@@ -13,32 +13,50 @@ def handler(event, context):
     Parses the incoming event, processes the query using the RAG model, 
     and updates the corresponding item in the database.
     """
-    # Deserialize the event into a QueryModel object.
-    query_item = QueryModel(**event)
-    logging.info(f"Processing query: {query_item.query_text}")  # Log the received query.
+    try:
+        # Validate event data.
+        if 'query_text' not in event:
+            raise ValueError("Missing 'query_text' in event.")
 
-    # Invoke the RAG model to process the query.
-    invoke_rag(query_item)
+        # Deserialize the event into a QueryModel object.
+        query_item = QueryModel(**event)
+        logging.info(f"Processing query ID {query_item.id}: {query_item.query_text}")
+
+        # Invoke the RAG model to process the query.
+        invoke_rag(query_item)
+    except Exception as e:
+        logging.error(f"Error processing query: {e}")
+        raise
 
 
 def invoke_rag(query_item: QueryModel):
     """
     Invokes the RAG model with the provided query text, processes the response,
     and updates the query item in the database.
+
+    Args:
+        query_item (QueryModel): QueryModel object containing query details.
+
+    Returns:
+        QueryModel: Updated QueryModel object with RAG response.
     """
-    # Query the RAG model with the input text.
-    rag_response = query_rag(query_item.query_text)
+    try:
+        # Query the RAG model with the input text.
+        rag_response = query_rag(query_item.query_text)
 
-    # Update the query item with the RAG response.
-    query_item.answer_text = rag_response.response_text
-    query_item.sources = rag_response.sources
-    query_item.is_complete = True
-    new_query.expiry = create_expiry()
-    query_item.put_item()  # Save the updated item back to the database.
+        # Update the query item with the RAG response.
+        query_item.answer_text = rag_response.response_text
+        query_item.sources = rag_response.sources
+        query_item.is_complete = True
+        query_item.expiry = create_expiry()
+        query_item.put_item()  # Save the updated item back to the database.
 
-    # Log the success of the update.
-    logging.info(f"✅ Item updated successfully: {query_item}")
-    return query_item
+        # Log the success of the update.
+        logging.info(f"✅ Item updated successfully: {query_item}")
+        return query_item
+    except Exception as e:
+        logging.error(f"Error invoking RAG model: {e}")
+        raise
 
 
 def main():
@@ -46,7 +64,7 @@ def main():
     Main function for local testing.
     Demonstrates invoking the RAG model with a sample query.
     """
-    logging.info("Running example RAG call.")  # Log the start of the example run.
+    logging.info("Running example RAG call.")
 
     # Create a test query item.
     query_item = QueryModel(
@@ -57,6 +75,7 @@ def main():
     response = invoke_rag(query_item)
     logging.info(f"Received response: {response}")
 
-# if __name__ == "__main__":
-#     # Entry point for local testing.
-#     main()
+
+# Uncomment the following lines for local testing:
+if __name__ == "__main__":
+    main()
