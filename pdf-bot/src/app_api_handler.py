@@ -11,7 +11,6 @@ from mangum import Mangum
 from pydantic import BaseModel
 from helper import create_expiry
 
-
 from query_model import QueryModel
 from rag_app.query_rag import query_rag
 
@@ -35,9 +34,17 @@ def index():
 
 
 @app.get("/get_query")
-def get_query_endpoint(query_id: str) -> QueryModel:
+def get_query_endpoint(query_id: str) -> str | None:
     query = QueryModel.get_item(query_id)
-    return query
+    if query.is_complete:
+        return query.answer_text
+    return None
+
+
+@app.get("/upload-research-doc")
+def upload_doc():
+    """Implement logic to upload pdf doc in s3 bucket for processing"""
+    pass
 
 
 @app.post("/submit_query")

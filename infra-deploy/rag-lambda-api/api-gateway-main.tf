@@ -19,5 +19,5 @@ module "rag_api" {
   dd_sol_rag_lambda_function_uri  = module.rag_api_processor.lambda_invoke_arn
 
   post_pdf_upload_path  = "upload-research-doc"
-  post_rag_request_path = "submit-rag-request"
+  post_rag_request_path = "submit_query"
 }

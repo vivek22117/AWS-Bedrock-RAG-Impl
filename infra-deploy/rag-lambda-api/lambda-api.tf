@@ -14,7 +14,7 @@ module "rag_api_processor" {
 
   component_name           = var.component_name
   description              = var.description
-  processor_lambda_handler = var.processor_lambda_handler
+  processor_lambda_handler = "app_api_handler.handler"
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
   lambda_runtime           = var.lambda_runtime
