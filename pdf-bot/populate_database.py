@@ -20,6 +20,8 @@ CHROMA_PATH = "src/data/chroma"
 
 # Fetch RESEARCH_DOC_S3 from environment variables
 DATA_SOURCE_PATH = os.environ.get("RESEARCH_DOC_S3")
+if not DATA_SOURCE_PATH:
+    raise ValueError("S3_BUCKET_NAME environment variable is not set.")
 
 def main():
     """
