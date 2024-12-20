@@ -6,7 +6,7 @@ import os
 import shutil  # For high-level file operations like deleting directories.
 
 from langchain.schema.document import Document  # Schema for representing documents.
-from langchain_community.document_loaders import PyPDFDirectoryLoader  # For loading PDFs from a directory.
+from langchain_community.document_loaders import S3DirectoryLoader  # For loading PDFs from a directory.
 from langchain_community.vectorstores import Chroma  # Chroma is used as a vector database.
 from langchain_text_splitters import RecursiveCharacterTextSplitter  # For splitting text into manageable chunks.
 
@@ -17,8 +17,9 @@ logger.setLevel(logging.INFO)
 
 # Paths for the Chroma database and the source data directory.
 CHROMA_PATH = "src/data/chroma"
-DATA_SOURCE_PATH = "src/data/source"
 
+# Fetch RESEARCH_DOC_S3 from environment variables
+DATA_SOURCE_PATH = os.environ.get("RESEARCH_DOC_S3")
 
 def main():
     """
@@ -50,7 +51,7 @@ def load_documents():
     """
     Loads documents from the source directory using PyPDFDirectoryLoader.
     """
-    document_loader = PyPDFDirectoryLoader(DATA_SOURCE_PATH)  # Initialize the loader with the source path.
+    document_loader = S3DirectoryLoader(DATA_SOURCE_PATH)  # Initialize the loader with the source path.
     documents = document_loader.load()
     logging.info(f"Loaded {len(documents)} documents from {DATA_SOURCE_PATH}.")  # Log the number of loaded documents.
     return documents
