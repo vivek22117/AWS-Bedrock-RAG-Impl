@@ -1,22 +1,17 @@
-FROM public.ecr.aws/lambda/python:3.11
+FROM python:3.11-slim
 
-# Copy requirements.txt
-COPY requirements.txt ${LAMBDA_TASK_ROOT}
+# Set working directory
+WORKDIR /app
 
-# Required to make SQLite3 work for Chroma
-RUN pip install pysqlite3-binary
+# Copy requirements and install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Install the specified packages
-RUN pip install -r requirements.txt --upgrade
+# Copy application code
+COPY src/ .
 
-# For local testing
+# Expose port for the web server
 EXPOSE 8000
 
-# Set IS_USING_IMAGE_RUNTIME environment variable
-ENV IS_USING_IMAGE_RUNTIME=True
-
-# Copy all files from ./src to the Lambda task root
-COPY src/ ${LAMBDA_TASK_ROOT}
-
-# Set the Lambda handler (from rag_processor.py)
-CMD ["rag_processor.handler"]
+# Run the application
+CMD ["python", "rag_processor.py"]
