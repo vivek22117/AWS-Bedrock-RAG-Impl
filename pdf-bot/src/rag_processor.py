@@ -13,6 +13,7 @@ def handler(event, context):
     Parses the incoming event, processes the query using the RAG model, 
     and updates the corresponding item in the database.
     """
+    logging.info("Lambda function started.")
     try:
         # Validate event data.
         if 'query_text' not in event:
