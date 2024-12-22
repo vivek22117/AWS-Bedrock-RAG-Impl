@@ -1,6 +1,6 @@
 import logging
 from query_model import QueryModel
-from query_rag import query_rag
+from rag_app.query_rag import query_rag
 from helper import create_expiry
 
 logger = logging.getLogger()

@@ -6,15 +6,22 @@ import logging
 import os
 import boto3
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, File, UploadFile
 from mangum import Mangum
 from pydantic import BaseModel
-from helper import create_expiry
 
+from helper import create_expiry
 from query_model import QueryModel
 from rag_app.query_rag import query_rag
 
 WORKER_LAMBDA_NAME = os.environ.get("RAG_PROCESSOR_LAMBDA_NAME", None)
+
+# AWS S3 Configuration
+s3_bucket_name = os.environ.get("RESEARCH_DOC_S3")
+s3_region = "ap-south-1"
+
+# Initialize S3 Client
+s3_client = boto3.client("s3", region_name=s3_region)
 
 app = FastAPI()
 handler = Mangum(app)  # Entry point for AWS Lambda.
@@ -42,9 +49,24 @@ def get_query_endpoint(query_id: str) -> str | None:
 
 
 @app.get("/upload-research-doc")
-def upload_doc():
-    """Implement logic to upload pdf doc in s3 bucket for processing"""
-    pass
+def upload_doc(file: UploadFile = File(...)):
+    try:
+
+        # Upload file to S3
+        file_content = file.file.read()
+        s3_client.put_object(
+            Bucket=s3_bucket_name,
+            Key=file.filename,
+            Body=file_content,
+            ContentType=file.content_type
+        )
+
+        return {
+            "message": f"File '{file.filename}' uploaded successfully.",
+            "status": "success"
+        }
+    except Exception as e:
+        return {"error": str(e), "status": "failure"}
 
 
 @app.post("/submit_query")
