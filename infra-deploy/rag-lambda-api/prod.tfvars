@@ -3,7 +3,6 @@ component_name = "dd-sol-rag"
 description              = "Lambda function to process DD-Sol rag impl apis"
 processor_lambda_timeout = 90
 processor_lambda_memory  = 384
-processor_lambda_handler = "app.lambda_handler"
 lambda_runtime           = "python3.9"
 
 #############################################
