@@ -1,10 +1,14 @@
-FROM public.ecr.aws/lambda/python:3.11
+# Use a standard Python image for running FastAPI and Uvicorn
+FROM python:3.11-slim
 
 # Copy requirements.txt
 COPY requirements.txt ${LAMBDA_TASK_ROOT}
 
 # Copy the `populate_database.py` file to the container root
 COPY populate_database.py ${LAMBDA_TASK_ROOT}
+
+# Upgrade pip to the latest version
+RUN pip install --upgrade pip
 
 # Required to make SQLlite3 work for Chroma.
 RUN pip install pysqlite3-binary
@@ -24,4 +28,4 @@ COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
 COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
 
 # Define the Lambda function handler
-CMD ["rag_processor.handler"]
+CMD ["uvicorn", "app_api_handler:app", "--host", "0.0.0.0", "--port", "8000"]
