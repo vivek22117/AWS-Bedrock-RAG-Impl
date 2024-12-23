@@ -28,4 +28,4 @@ COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
 COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
 
 # Define the Lambda function handler
-CMD ["uvicorn", "app_api_handler:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "src/rag_app/app_api_handler:app", "--host", "0.0.0.0", "--port", "8000"]
