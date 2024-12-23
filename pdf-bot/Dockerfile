@@ -23,9 +23,9 @@ EXPOSE 8000
 ENV IS_USING_IMAGE_RUNTIME=True
 
 # Copy all files in ./src
-COPY src/* ${LAMBDA_TASK_ROOT}/src
-COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
+COPY src/* ${LAMBDA_TASK_ROOT}/src/
+COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app/
 COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
 
 # Define the Lambda function handler
-CMD ["uvicorn", "src/app_api_handler:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "src.app_api_handler:app", "--host", "0.0.0.0", "--port", "8000"]
