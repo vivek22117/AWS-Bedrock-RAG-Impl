@@ -22,3 +22,6 @@ ENV IS_USING_IMAGE_RUNTIME=True
 COPY src/* ${LAMBDA_TASK_ROOT}/src
 COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
 COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
+
+# Define the Lambda function handler
+CMD ["rag_processor.handler"]
