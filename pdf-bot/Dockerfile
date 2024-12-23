@@ -1,28 +1,24 @@
-# Use AWS Lambda Python 3.11 base image
-FROM public.ecr.aws/lambda/python:3.11
+# Base image (use the appropriate runtime for your application)
+FROM public.ecr.aws/lambda/python:3.9
 
-# Set the working directory
-WORKDIR ${LAMBDA_TASK_ROOT}
+# Set the working directory inside the container
+ENV LAMBDA_TASK_ROOT=/var/task
 
-# Copy requirements.txt
-COPY requirements.txt ./
+# Copy the entire `src` directory to the container
+COPY src/ ${LAMBDA_TASK_ROOT}/src/
 
-# Required to make SQLite3 work for Chroma
-RUN pip install pysqlite3-binary
+# Ensure individual files in `src` are accessible in the `src/` directory
+COPY src/populate_database.py ${LAMBDA_TASK_ROOT}/src/
+COPY src/app_api_handler.py ${LAMBDA_TASK_ROOT}/src/
+COPY src/helper.py ${LAMBDA_TASK_ROOT}/src/
+COPY src/query_model.py ${LAMBDA_TASK_ROOT}/src/
+COPY src/rag_processor.py ${LAMBDA_TASK_ROOT}/src/
 
-# Install the specified packages
-RUN pip install --no-cache-dir -r requirements.txt --upgrade
+# Ensure `rag_app` and its contents are in `src/`
+COPY src/rag_app/ ${LAMBDA_TASK_ROOT}/src/rag_app/
 
-# Expose port 8000 for local testing
-EXPOSE 8000
+# Ensure `data` directory and its contents are in `src/`
+COPY src/data/ ${LAMBDA_TASK_ROOT}/src/data/
 
-# Set environment variable for runtime identification
-ENV IS_USING_IMAGE_RUNTIME=True
-
-# Copy source files to the Lambda task root
-COPY src/ ./
-COPY src/rag_app ./rag_app
-COPY src/data/chroma ./data/chroma
-
-# Set the Lambda entry point
-CMD ["rag_processor.handler"]
+# Default command for the container (adjust as per your Lambda entry point)
+CMD ["app_api_handler.lambda_handler"]
