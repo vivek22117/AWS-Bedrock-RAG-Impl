@@ -20,7 +20,7 @@ CHROMA_PATH = "src/data/chroma"
 
 # Fetch RESEARCH_DOC_S3 from environment variables
 # DATA_SOURCE_PATH = os.environ.get("RESEARCH_DOC_S3")
-DATA_SOURCE_PATH = "prod-dd-sol-rag-data-512283063843-ap-south-1"
+DATA_SOURCE_PATH = "//prod-dd-sol-rag-data-512283063843-ap-south-1/"
 
 def main():
     """

@@ -9,6 +9,9 @@ RUN pip install pysqlite3-binary
 # Install the specified packages
 RUN pip install -r requirements.txt --upgrade
 
+#install a-libGL
+RUN yum install mesa-libGL -y
+
 # For local testing.
 EXPOSE 8000
 
