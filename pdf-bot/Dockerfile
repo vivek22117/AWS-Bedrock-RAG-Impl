@@ -6,19 +6,28 @@ COPY requirements.txt ${LAMBDA_TASK_ROOT}
 # Required to make SQLlite3 work for Chroma.
 RUN pip install pysqlite3-binary
 
-# Install the specified packages
+# Install Tesseract, Poppler, and dependencies
+RUN yum update -y && \
+    yum install -y \
+    epel-release && \
+    yum install -y \
+    mesa-libGL \
+    tesseract \
+    tesseract-langpack-eng \
+    leptonica \
+    poppler-utils && \
+    yum clean all
+
+# Install the specified Python packages
 RUN pip install -r requirements.txt --upgrade
 
-#install a-libGL
-RUN yum install mesa-libGL -y
-
-# For local testing.
+# For local testing
 EXPOSE 8000
 
 # Set IS_USING_IMAGE_RUNTIME Environment Variable
 ENV IS_USING_IMAGE_RUNTIME=True
 
-# Copy all files in ./src
+# Copy application files
 COPY . ${LAMBDA_TASK_ROOT}/
 COPY src/ ${LAMBDA_TASK_ROOT}/src/
 COPY src/rag_app ${LAMBDA_TASK_ROOT}/src/rag_app
