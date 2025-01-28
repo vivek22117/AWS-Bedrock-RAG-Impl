@@ -8,8 +8,9 @@ RUN pip install pysqlite3-binary
 
 # Install Tesseract, Poppler, and dependencies
 RUN yum update -y && \
-    yum install -y \
-    epel-release && \
+    yum install -y wget && \
+    wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && \
+    yum install -y ./epel-release-latest-7.noarch.rpm && \
     yum install -y \
     mesa-libGL \
     tesseract \
@@ -33,3 +34,5 @@ COPY src/ ${LAMBDA_TASK_ROOT}/src/
 COPY src/rag_app ${LAMBDA_TASK_ROOT}/src/rag_app
 COPY src/data/chroma ${LAMBDA_TASK_ROOT}/src/data/chroma
 
+# Verify installations
+RUN tesseract --version && pdftotext -v
