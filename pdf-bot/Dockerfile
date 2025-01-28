@@ -6,18 +6,15 @@ COPY requirements.txt ${LAMBDA_TASK_ROOT}
 # Required to make SQLlite3 work for Chroma.
 RUN pip install pysqlite3-binary
 
-# Install Tesseract, Poppler, and dependencies
+# Install Tesseract, Poppler, and other dependencies
 RUN yum update -y && \
-    yum install -y \
-    yum-utils wget && \
-    wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm && \
-    yum install -y ./epel-release-latest-8.noarch.rpm && \
     yum install -y \
     mesa-libGL \
     tesseract \
     tesseract-langpack-eng \
     leptonica \
-    poppler-utils && \
+    poppler-utils \
+    wget && \
     yum clean all
 
 # Install the specified Python packages
