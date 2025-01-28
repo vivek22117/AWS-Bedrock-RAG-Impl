@@ -6,16 +6,30 @@ COPY requirements.txt ${LAMBDA_TASK_ROOT}
 # Required to make SQLlite3 work for Chroma.
 RUN pip install pysqlite3-binary
 
-# Install Tesseract, Poppler, and other dependencies
+# Install dependencies and build tools
 RUN yum update -y && \
     yum install -y \
     mesa-libGL \
-    tesseract \
-    tesseract-langpack-eng \
-    leptonica \
+    wget \
+    gcc-c++ \
+    make \
+    automake \
     poppler-utils \
-    wget && \
+    epel-release && \
+    yum groupinstall -y "Development Tools" && \
     yum clean all
+
+# Download and install tesseract from source
+RUN wget https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.3.0.tar.gz && \
+    tar -xzvf 5.3.0.tar.gz && \
+    cd tesseract-5.3.0 && \
+    ./autogen.sh && \
+    ./configure && \
+    make && \
+    make install && \
+    cd .. && \
+    rm -rf tesseract-5.3.0 && \
+    rm -f 5.3.0.tar.gz
 
 # Install the specified Python packages
 RUN pip install -r requirements.txt --upgrade
