@@ -8,9 +8,10 @@ RUN pip install pysqlite3-binary
 
 # Install Tesseract, Poppler, and dependencies
 RUN yum update -y && \
-    yum install -y wget && \
-    wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && \
-    yum install -y ./epel-release-latest-7.noarch.rpm && \
+    yum install -y \
+    yum-utils wget && \
+    wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm && \
+    yum install -y ./epel-release-latest-8.noarch.rpm && \
     yum install -y \
     mesa-libGL \
     tesseract \
