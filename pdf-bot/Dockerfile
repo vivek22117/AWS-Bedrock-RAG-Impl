@@ -1,25 +1,22 @@
-# Use a standard Python image for running FastAPI and Uvicorn
-FROM python:3.11-slim
+FROM public.ecr.aws/lambda/python:3.11
 
-# Create the root folder and set it as the working directory
-WORKDIR /app
+# Copy requirements.txt
+COPY requirements.txt ${LAMBDA_TASK_ROOT}
 
-# Copy requirements.txt to the root folder
-COPY requirements.txt .
+# Required to make SQLlite3 work for Chroma.
+RUN pip install pysqlite3-binary
 
-# Upgrade pip and install dependencies
-RUN pip install --upgrade pip \
-    && pip install pysqlite3-binary \
-    && pip install -r requirements.txt --upgrade
+# Install the specified packages
+RUN pip install -r requirements.txt --upgrade
 
-# Copy the entire src folder to /app/src
-COPY src /app/src
-
-# Expose port for FastAPI to run
+# For local testing.
 EXPOSE 8000
 
 # Set IS_USING_IMAGE_RUNTIME Environment Variable
 ENV IS_USING_IMAGE_RUNTIME=True
 
-# Define the Lambda function handler for uvicorn (FastAPI)
-CMD ["uvicorn", "src.app_api_handler:app", "--host", "0.0.0.0", "--port", "8000"]
+# Copy all files in ./src
+COPY src/* ${LAMBDA_TASK_ROOT}
+COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
+COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
+
