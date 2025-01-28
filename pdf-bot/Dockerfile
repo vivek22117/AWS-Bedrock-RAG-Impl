@@ -16,7 +16,8 @@ EXPOSE 8000
 ENV IS_USING_IMAGE_RUNTIME=True
 
 # Copy all files in ./src
-COPY src/ ${LAMBDA_TASK_ROOT}/
-COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
-COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
+COPY . ${LAMBDA_TASK_ROOT}/
+COPY src/ ${LAMBDA_TASK_ROOT}/src/
+COPY src/rag_app ${LAMBDA_TASK_ROOT}/src/rag_app
+COPY src/data/chroma ${LAMBDA_TASK_ROOT}/src/data/chroma
 
