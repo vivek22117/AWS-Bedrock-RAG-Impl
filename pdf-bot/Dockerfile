@@ -15,16 +15,15 @@ RUN yum update -y && \
     make \
     automake \
     poppler-utils \
-    epel-release && \
-    yum groupinstall -y "Development Tools" && \
-    yum clean all
-
-# Install Leptonica dependencies
-RUN yum install -y \
+    epel-release \
+    pkgconfig \
     libjpeg-devel \
     libpng-devel \
     libtiff-devel \
-    zlib-devel
+    zlib-devel \
+    libcurl-devel && \
+    yum groupinstall -y "Development Tools" && \
+    yum clean all
 
 # Download and install Leptonica from source
 RUN wget http://www.leptonica.org/source/leptonica-1.82.0.tar.gz && \
@@ -37,7 +36,10 @@ RUN wget http://www.leptonica.org/source/leptonica-1.82.0.tar.gz && \
     rm -rf leptonica-1.82.0 && \
     rm -f leptonica-1.82.0.tar.gz
 
-# Download and install tesseract from source
+# Set environment variables for pkg-config to find Leptonica
+ENV PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+
+# Download and install Tesseract from source
 RUN wget https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.3.0.tar.gz && \
     tar -xzvf 5.3.0.tar.gz && \
     cd tesseract-5.3.0 && \
