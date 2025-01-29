@@ -19,6 +19,24 @@ RUN yum update -y && \
     yum groupinstall -y "Development Tools" && \
     yum clean all
 
+# Install Leptonica dependencies
+RUN yum install -y \
+    libjpeg-devel \
+    libpng-devel \
+    libtiff-devel \
+    zlib-devel
+
+# Download and install Leptonica from source
+RUN wget http://www.leptonica.org/source/leptonica-1.82.0.tar.gz && \
+    tar -xzvf leptonica-1.82.0.tar.gz && \
+    cd leptonica-1.82.0 && \
+    ./configure && \
+    make && \
+    make install && \
+    cd .. && \
+    rm -rf leptonica-1.82.0 && \
+    rm -f leptonica-1.82.0.tar.gz
+
 # Download and install tesseract from source
 RUN wget https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.3.0.tar.gz && \
     tar -xzvf 5.3.0.tar.gz && \
