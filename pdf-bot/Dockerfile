@@ -51,6 +51,13 @@ RUN wget https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.3.0.tar.
     rm -rf tesseract-5.3.0 && \
     rm -f 5.3.0.tar.gz
 
+# Download and install Tesseract language data
+RUN mkdir -p /usr/local/share/tessdata && \
+    wget https://github.com/tesseract-ocr/tessdata/raw/main/eng.traineddata -O /usr/local/share/tessdata/eng.traineddata
+
+# Set TESSDATA_PREFIX environment variable
+ENV TESSDATA_PREFIX=/usr/local/share/tessdata
+
 # Install the specified Python packages
 RUN pip install -r requirements.txt --upgrade
 
