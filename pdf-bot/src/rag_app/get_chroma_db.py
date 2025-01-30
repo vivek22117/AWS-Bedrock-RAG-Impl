@@ -6,7 +6,7 @@ from langchain_community.vectorstores import Chroma  # Chroma is a vector databa
 import shutil  # Provides functions to copy files and directories.
 import sys  
 import os  
-from get_embedding_function import get_embedding_function  # Function to generate embeddings for Chroma.
+from rag_app.get_embedding_function import get_embedding_function  # Function to generate embeddings for Chroma.
 
 # Configure logging
 logger = logging.getLogger()
