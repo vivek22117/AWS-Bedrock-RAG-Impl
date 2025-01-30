@@ -82,6 +82,6 @@ def main():
     logging.info(f"Received response: {response}")
 
 
-# Uncomment the following lines for local testing:
-if __name__ == "__main__":
-    main()
+# # Uncomment the following lines for local testing:
+# if __name__ == "__main__":
+#     main()
