@@ -164,5 +164,5 @@ def clear_database():
     else:
         logging.warning(f"No database found at {CHROMA_PATH} to clear.")  # Log if no database exists.
 
-if __name__ == "__main__":
-    main()  # Run the script's main function when executed directly.
+# if __name__ == "__main__":
+#     main()  # Run the script's main function when executed directly.
