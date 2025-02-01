@@ -77,4 +77,4 @@ COPY src/data/chroma ${LAMBDA_TASK_ROOT}/src/data/chroma
 RUN tesseract --version && pdftotext -v
 
 # Set the CMD to the Lambda handler function
-CMD ["rag_processor.handler"]
+CMD ["src.rag_processor.handler"]
