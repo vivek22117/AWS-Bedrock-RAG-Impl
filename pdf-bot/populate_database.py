@@ -49,12 +49,28 @@ def main():
 
 def load_documents():
     """
-    Loads documents from the source directory using PyPDFDirectoryLoader.
+    Loads documents from the source directory using S3DirectoryLoader.
     """
-    document_loader = S3DirectoryLoader(DATA_SOURCE_PATH)  # Initialize the loader with the source path.
-    documents = document_loader.load()
-    logging.info(f"Loaded {len(documents)} documents from {DATA_SOURCE_PATH}.")  # Log the number of loaded documents.
-    return documents
+    try:
+        # Validate DATA_SOURCE_PATH
+        if not DATA_SOURCE_PATH:
+            raise ValueError("DATA_SOURCE_PATH is not set. Please check your environment variables.")
+        
+        # Initialize the loader with the source path
+        document_loader = S3DirectoryLoader(DATA_SOURCE_PATH)
+        documents = document_loader.load()
+
+        # Log the number of loaded documents
+        logging.info(f"Loaded {len(documents)} documents from {DATA_SOURCE_PATH}.")
+        return documents
+
+    except ValueError as ve:
+        logging.error(f"ValueError occurred: {ve}")
+        raise  # Re-raise the error for visibility
+
+    except Exception as e:
+        logging.error(f"An error occurred while loading documents: {e}")
+        raise  # Re-raise the error for visibility
 
 
 def split_documents(documents: list[Document]):
