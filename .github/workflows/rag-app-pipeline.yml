@@ -24,7 +24,7 @@ env:
 
 jobs:
   terraform:
-    name: '${{ github.event.inputs.action }}-Lambda-Course-Reg-API-Pipeline-'
+    name: '${{ github.event.inputs.action }}-Lambda-Course-Reg-API-Pipeline'
     runs-on: ubuntu-latest
 
     defaults:
