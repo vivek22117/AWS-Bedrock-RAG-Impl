@@ -93,35 +93,6 @@ variable "lambda_policy_template_doc" {
   description = "AWS IAM policy document doc path"
 }
 
-#####============================API Gateway Lambda Integration Flag=====================================#####
-variable "has_api_gateway_integration" {
-  type        = bool
-  description = "API Gateway integration flag"
-  default     = false
-}
-
-
-#####============================API Gateway Configs=====================================#####
-variable "gateway_policy_template_doc" {
-  type        = string
-  description = "AWS IAM policy document doc path"
-}
-
-variable "gateway_template_var_config" {
-  type        = map(string)
-  description = "Variables defined to configure policy template placeholder"
-}
-
-variable "domain" {
-  type        = string
-  description = "Domain name registered with AWS Route 53"
-}
-
-variable "alternate_domains" {
-  type        = string
-  description = "Alternate domains name registered with AWS Route 53"
-}
-
 #####===============Local variables==================#####
 variable "common_tags" {
   type = map(string)

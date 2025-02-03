@@ -1,10 +1,10 @@
-name: 'RAG api Lambda Resources Pipeline'
+name: 'RAG Lambda Resources Pipeline'
 
 on:
   workflow_dispatch:
     inputs:
       logLevel:
-        description: 'RAG API Lambda'
+        description: 'RAG Lambda'
         required: false
         default: 'initiate'
       action:
@@ -18,13 +18,13 @@ on:
 
 env:
   tf_version: '1.5.7'
-  tf_working_dir_app: './infra-deploy/rag-lambda-api'
+  tf_working_dir_app: './infra-deploy/rag-lambda'
   aws_region: 'ap-south-1'
   environment: 'prod'
 
 jobs:
   terraform:
-    name: '${{ github.event.inputs.action }}-Lambda-Course-Reg-API-Pipeline'
+    name: '${{ github.event.inputs.action }}-RAG-Lambda-Pipeline'
     runs-on: ubuntu-latest
 
     defaults:

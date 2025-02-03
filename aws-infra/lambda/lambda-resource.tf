@@ -5,7 +5,7 @@ resource "aws_lambda_function" "lambda_processor" {
   function_name = "${var.environment}-${var.component_name}-processor"
   description   = var.description
 
-  role         = aws_iam_role.lambda_instance_role.arn
+  role = aws_iam_role.lambda_instance_role.arn
 
   package_type = "Image"
   image_uri    = var.lambda_image_uri
@@ -18,10 +18,10 @@ resource "aws_lambda_function" "lambda_processor" {
   layers                         = var.lambda_layers
   publish                        = var.publish
 
-  s3_bucket = var.lambda_package_s3_bucket
-  s3_key    = var.lambda_package_s3_bucket_key
+  s3_bucket = var.lambda_image_uri == null ? var.lambda_package_s3_bucket : null
+  s3_key    = var.lambda_image_uri == null ? var.lambda_package_s3_bucket_key : null
 
-  source_code_hash = var.lambda_sourcecode_hash
+  source_code_hash = var.lambda_image_uri == null ? var.lambda_sourcecode_hash : null
 
   dynamic "dead_letter_config" {
     for_each = var.dead_letter_config == null ? [] : [var.dead_letter_config]

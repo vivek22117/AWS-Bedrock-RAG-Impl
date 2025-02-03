@@ -15,8 +15,8 @@ module "rag_api" {
   domain            = var.domain
   acm_cert_arn      = data.terraform_remote_state.dd_sol_rag_acm_cert_arn.outputs.dd_sol_rag_api_acm_cert_arn
 
-  dd_sol_rag_lambda_function_name = module.rag_api_processor.lambda_fun_name
-  dd_sol_rag_lambda_function_uri  = module.rag_api_processor.lambda_invoke_arn
+  dd_sol_rag_lambda_function_name = data.terraform_remote_state.dd_sol_rag_lambda.outputs.lambda_fun_name
+  dd_sol_rag_lambda_function_uri  = data.terraform_remote_state.dd_sol_rag_lambda.outputs.lambda_invoke_arn
 
   post_pdf_upload_path  = "upload-research-doc"
   post_rag_request_path = "submit_query"
