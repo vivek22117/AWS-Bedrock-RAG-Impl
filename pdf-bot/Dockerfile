@@ -6,14 +6,6 @@ COPY requirements.txt ${LAMBDA_TASK_ROOT}
 # Required to make SQLlite3 work for Chroma.
 RUN pip install pysqlite3-binary
 
-# Install dependencies and build tools
-RUN yum install -y \
-    pkgconfig && \
-    yum clean all
-
-# Set environment variables for pkg-config to find Leptonica
-ENV PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
-
 # Install the specified Python packages
 RUN pip install -r requirements.txt --upgrade
 
