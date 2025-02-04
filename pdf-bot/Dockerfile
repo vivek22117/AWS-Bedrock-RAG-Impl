@@ -7,8 +7,7 @@ COPY requirements.txt ${LAMBDA_TASK_ROOT}
 RUN pip install pysqlite3-binary
 
 # Install dependencies and build tools
-RUN yum update -y && \
-    yum install -y \
+RUN yum install -y \
     mesa-libGL \
     wget \
     gcc-c++ \
