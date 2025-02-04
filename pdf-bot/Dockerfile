@@ -8,20 +8,7 @@ RUN pip install pysqlite3-binary
 
 # Install dependencies and build tools
 RUN yum install -y \
-    mesa-libGL \
-    wget \
-    gcc-c++ \
-    make \
-    automake \
-    poppler-utils \
-    epel-release \
-    pkgconfig \
-    libjpeg-devel \
-    libpng-devel \
-    libtiff-devel \
-    zlib-devel \
-    libcurl-devel && \
-    yum groupinstall -y "Development Tools" && \
+    pkgconfig && \
     yum clean all
 
 # Set environment variables for pkg-config to find Leptonica
