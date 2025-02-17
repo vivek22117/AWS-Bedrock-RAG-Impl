@@ -13,7 +13,7 @@ data "aws_iam_policy_document" "lambda_role_doc" {
 }
 
 resource "aws_iam_role" "lambda_instance_role" {
-  name_prefix        = "${var.environment}-${var.component_name}"
+  name        = "${var.environment}-${var.component_name}"
   assume_role_policy = data.aws_iam_policy_document.lambda_role_doc.json
 
   lifecycle {
