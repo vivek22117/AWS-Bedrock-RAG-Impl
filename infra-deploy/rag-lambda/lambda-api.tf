@@ -11,7 +11,7 @@ module "rag_api_processor" {
   environment = var.environment
   common_tags = var.common_tags
 
-  component_name           = var.component_name
+  component_name           = "rag-api"
   description              = var.description
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
