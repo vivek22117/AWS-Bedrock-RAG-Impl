@@ -26,11 +26,6 @@ variable "lambda_image_uri" {
   description = "AWS ECR repo URI holding lambda image"
 }
 
-variable "processor_lambda_handler" {
-  type        = string
-  description = "Lambda handler name"
-}
-
 variable "processor_lambda_memory" {
   type        = string
   description = "Lambda memory size"
@@ -39,11 +34,6 @@ variable "processor_lambda_memory" {
 variable "processor_lambda_timeout" {
   type        = string
   description = "Lambda time out"
-}
-
-variable "lambda_runtime" {
-  type        = string
-  description = "Lambda runtime"
 }
 
 variable "lambda_package_s3_bucket" {

@@ -12,7 +12,6 @@ resource "aws_lambda_function" "lambda_processor" {
 
   memory_size = var.processor_lambda_memory
   timeout     = var.processor_lambda_timeout
-  runtime     = var.lambda_runtime
 
   reserved_concurrent_executions = var.reserved_concurrent_executions
   layers                         = var.lambda_layers
