@@ -12,7 +12,7 @@ variable "environment" {
 variable "component_name" {
   type        = string
   description = "Component name for resources"
-  default = "dd-sol-rag"
+  default     = "dd-sol-rag"
 }
 
 ##########=========API Paths=================#########
@@ -46,6 +46,7 @@ variable "gateway_policy_template_doc" {
 variable "gateway_template_var_config" {
   type        = map(string)
   description = "Variables defined to configure policy template placeholder"
+  default     = null
 }
 
 variable "domain" {
