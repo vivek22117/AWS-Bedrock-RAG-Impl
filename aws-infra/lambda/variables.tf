@@ -12,7 +12,7 @@ variable "environment" {
 variable "component_name" {
   type        = string
   description = "Component name for resources"
-  default = "dd-sol-rag"
+  default = "rag-processor"
 }
 
 #####=============================Application Variables=================#####

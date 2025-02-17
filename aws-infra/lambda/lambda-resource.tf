@@ -2,7 +2,7 @@
 # Adding the lambda archive to the defined bucket        #
 ##########################################################
 resource "aws_lambda_function" "lambda_processor" {
-  function_name = "${var.environment}-${var.component_name}-processor"
+  function_name = "${var.environment}-${var.component_name}"
   description   = var.description
 
   role = aws_iam_role.lambda_instance_role.arn
