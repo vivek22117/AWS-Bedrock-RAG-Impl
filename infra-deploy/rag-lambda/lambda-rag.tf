@@ -9,7 +9,6 @@ module "rag_processor" {
 
   component_name           = var.component_name
   description              = var.description
-  processor_lambda_handler = "rag_processor.handler"
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
   lambda_image_uri         = "${data.terraform_remote_state.dd_sol_rag_ecr_image_uri.outputs.ecr_registry_url}:latest"
