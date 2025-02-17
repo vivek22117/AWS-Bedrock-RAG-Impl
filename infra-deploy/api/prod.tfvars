@@ -1,4 +1,4 @@
-component_name = "dd-sol-rag"
+component_name = "rag-api"
 
 gateway_policy_template_doc = "policy-doc/gateway-policy.json"
 domain                      = "doubledigit-solutions.com"
@@ -9,7 +9,7 @@ common_tags = {
   "Team"       = "DevOps Team"
   "Env"        = "prod"
   "Monitoring" = "True"
-  "Project"    = "dd-sol-rag"
+  "Project"    = "rag-api"
   "Terraform"  = "True"
   "Org"        = "DD-Solutions"
 }
