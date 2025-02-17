@@ -1,13 +1,19 @@
 FROM public.ecr.aws/lambda/python:3.11
 
-# Copy requirements.txt
-COPY requirements.txt ${LAMBDA_TASK_ROOT}
+RUN yum update -y && \
+    yum install -y git wget gcc rustc rustup cargo libxml2-devel libxslt-devel libmagic-dev poppler-utils tesseract-ocr libreoffice pandoc && \
+    yum clean all && \
+    rm -rf /var/cache/yum
 
 # Required to make SQLlite3 work for Chroma.
 RUN pip install pysqlite3-binary
 
-# Install the specified Python packages
-RUN pip install -r requirements.txt --upgrade
+# Copy requirements.txt
+COPY requirements.txt ${LAMBDA_TASK_ROOT}
+
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir unstructured[pdf] && \
+    pip install --no-cache-dir -r requirements.txt --upgrade
 
 # For local testing
 EXPOSE 8000
