@@ -27,5 +27,6 @@ COPY src/ ${LAMBDA_TASK_ROOT}/src/
 COPY src/rag_app ${LAMBDA_TASK_ROOT}/src/rag_app
 COPY src/data/chroma ${LAMBDA_TASK_ROOT}/src/data/chroma
 
-CMD ["python", -m ,"src.app_api_handler.py"]
+CMD ["src.app_api_handler.handler"]
+
 
