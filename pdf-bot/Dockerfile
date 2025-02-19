@@ -39,6 +39,6 @@ COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
 COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
 
 
-CMD ["app_api_handler.handler"]
+CMD ["rag_processor.handler"]
 
 
