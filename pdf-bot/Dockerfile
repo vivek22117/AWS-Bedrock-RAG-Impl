@@ -23,10 +23,10 @@ ENV IS_USING_IMAGE_RUNTIME=True
 
 # Copy application files
 COPY . ${LAMBDA_TASK_ROOT}/
-COPY src/ ${LAMBDA_TASK_ROOT}/src/
-COPY src/rag_app ${LAMBDA_TASK_ROOT}/src/rag_app
-COPY src/data/chroma ${LAMBDA_TASK_ROOT}/src/data/chroma
+COPY src/ ${LAMBDA_TASK_ROOT}/
+COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
+COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
 
-CMD ["src.app_api_handler.handler"]
+CMD ["app_api_handler.handler"]
 
 
