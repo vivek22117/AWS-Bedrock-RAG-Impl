@@ -6,7 +6,7 @@ import os
 import time
 import uuid
 from typing import List, Optional
-
+from helper import create_expiry
 import boto3
 from botocore.exceptions import ClientError
 from pydantic import BaseModel, Field
@@ -25,7 +25,7 @@ class QueryModel(BaseModel):
     answer_text: Optional[str] = None
     sources: List[str] = Field(default_factory=list)
     is_complete: bool = False
-    expiry: str
+    expiry: str = create_expiry()
 
     @classmethod
     def get_table(cls: "QueryModel") -> boto3.resource:

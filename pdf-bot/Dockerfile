@@ -21,10 +21,14 @@ EXPOSE 8000
 # Set IS_USING_IMAGE_RUNTIME Environment Variable
 ENV IS_USING_IMAGE_RUNTIME=True
 
-# Copy application files
-COPY . ${LAMBDA_TASK_ROOT}/
-COPY src/ ${LAMBDA_TASK_ROOT}/src/
-COPY src/rag_app ${LAMBDA_TASK_ROOT}/src/rag_app
-COPY src/data/chroma ${LAMBDA_TASK_ROOT}/src/data/chroma
+# Copy only specific files instead of everything
+COPY Dockerfile ${LAMBDA_TASK_ROOT}/
+COPY requirements.txt ${LAMBDA_TASK_ROOT}/
+COPY populate_database.py ${LAMBDA_TASK_ROOT}/
 
-CMD ["src/app_api_handler.handler"]
+# Copy only the required Python modules
+COPY src/ ${LAMBDA_TASK_ROOT}/
+
+CMD ["app_api_handler.handler"]
+
+

@@ -99,7 +99,7 @@ jobs:
           args: '-var="environment=${{ env.environment }}" -var-file="${{ env.environment }}.tfvars"'
 
       - name: 'Terraform apply'
-        if: steps.app-plan.outputs.tf_actions_plan_has_changes == 'true' && github.event.inputs.action == 'Create'
+        if: github.event.inputs.action == 'Create'
         uses: hashicorp/terraform-github-actions@master
         with:
           tf_actions_version: ${{ env.tf_version }}
