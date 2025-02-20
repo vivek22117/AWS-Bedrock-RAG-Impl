@@ -107,3 +107,8 @@ def invoke_worker(query: QueryModel):
     logging.info(f"✅ Worker Lambda invoked: {response}")
 
 
+if __name__ == "__main__":
+    # Run this as a server directly.
+    port = 8000
+    print(f"Running the FastAPI server on port {port}.")
+    uvicorn.run("app_api_handler:app", host="0.0.0.0", port=port)
