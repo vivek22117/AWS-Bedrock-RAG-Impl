@@ -7,12 +7,10 @@ module "rag_processor" {
   environment = var.environment
   common_tags = var.common_tags
 
-  component_name           = var.component_name
+  component_name           = "rag-processor"
   description              = var.description
-  processor_lambda_handler = "rag_processor.handler"
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
-  lambda_runtime           = var.lambda_runtime
   lambda_image_uri         = "${data.terraform_remote_state.dd_sol_rag_ecr_image_uri.outputs.ecr_registry_url}:latest"
 
   lambda_env_variables = {
@@ -20,7 +18,6 @@ module "rag_processor" {
     REGION          = var.default_region
     TZ              = "Asia/Kolkata"
     RESEARCH_DOC_S3 = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
-
   }
 
   lambda_package_s3_bucket     = aws_s3_object.dd_sol_rag_api_package.bucket

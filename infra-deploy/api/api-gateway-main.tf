@@ -8,7 +8,6 @@ module "rag_api" {
   common_tags    = var.common_tags
   component_name = var.component_name
 
-  gateway_template_var_config = {}
   gateway_policy_template_doc = var.gateway_policy_template_doc
 
   alternate_domains = var.alternate_domains

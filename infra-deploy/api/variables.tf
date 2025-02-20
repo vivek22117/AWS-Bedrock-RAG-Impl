@@ -28,11 +28,6 @@ variable "gateway_policy_template_doc" {
   description = "AWS IAM policy document doc path"
 }
 
-variable "gateway_template_var_config" {
-  type        = map(string)
-  description = "Variables defined to configure policy template placeholder"
-}
-
 variable "domain" {
   type        = string
   description = "Domain name registered with AWS Route 53"

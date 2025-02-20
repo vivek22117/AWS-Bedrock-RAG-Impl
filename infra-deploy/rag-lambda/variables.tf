@@ -20,11 +20,6 @@ variable "description" {
   description = "Lambda description"
 }
 
-variable "processor_lambda_handler" {
-  type        = string
-  description = "Lambda handler name"
-}
-
 variable "processor_lambda_memory" {
   type        = string
   description = "Lambda memory size"
