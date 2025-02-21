@@ -35,6 +35,7 @@ class QueryModel(BaseModel):
     def put_item(self):
         item = self.as_ddb_item()
         try:
+            logging.info(f"Item : {item}")
             response = QueryModel.get_table().put_item(Item=item)
             logging.info(f"Response : {response}")
         except ClientError as e:
