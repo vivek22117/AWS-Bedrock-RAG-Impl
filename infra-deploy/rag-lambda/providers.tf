@@ -41,7 +41,7 @@ terraform {
       version = "~> 3.0"
     }
     docker = {
-      source = "kreuzwerker/docker"
+      source  = "kreuzwerker/docker"
       version = "3.0.2"
     }
   }
@@ -56,9 +56,22 @@ terraform {
 
 }
 
-provider "docker" {
-  host = "unix:///var/run/docker.sock"
-}
-
 # used for accessing Account ID and ARN
 data "aws_caller_identity" "current" {}
+data "aws_ecr_authorization_token" "ecr_token" {}
+
+locals {
+  ecr_address = format("%v.dkr.ecr.%v.amazonaws.com", data.aws_caller_identity.current.account_id, var.default_region)
+}
+
+provider "docker" {
+  host = "unix:///var/run/docker.sock"
+
+  registry_auth {
+    address  = local.ecr_address
+    password = data.aws_ecr_authorization_token.ecr_token.password
+    username = data.aws_ecr_authorization_token.ecr_token.user_name
+  }
+}
+
+
