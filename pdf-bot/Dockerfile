@@ -25,7 +25,7 @@ ENV IS_USING_IMAGE_RUNTIME=True
 COPY populate_database.py ${LAMBDA_TASK_ROOT}/
 
 # Copy only the required Python modules
-COPY ./src/ ${LAMBDA_TASK_ROOT}/
+ADD src/ ${LAMBDA_TASK_ROOT}/
 
 CMD ["app_api_handler.handler"]
 
