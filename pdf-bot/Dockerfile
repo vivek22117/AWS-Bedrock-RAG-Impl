@@ -9,7 +9,7 @@ RUN yum update -y && \
 RUN pip install pysqlite3-binary
 
 # Copy requirements.txt
-COPY ../pdf-bot/requirements.txt ${LAMBDA_TASK_ROOT}
+COPY requirements.txt ${LAMBDA_TASK_ROOT}
 
 RUN pip install --upgrade pip && \
     pip install --no-cache-dir unstructured[pdf] && \
@@ -22,10 +22,13 @@ EXPOSE 8000
 ENV IS_USING_IMAGE_RUNTIME=True
 
 # Copy only specific files instead of everything
-COPY ../pdf-bot/populate_database.py ${LAMBDA_TASK_ROOT}/
+COPY populate_database.py ${LAMBDA_TASK_ROOT}/
 
 # Copy only the required Python modules
-#COPY ./pdf-bot/src ${LAMBDA_TASK_ROOT}/
+# Copy all files in ./src
+COPY src/* ${LAMBDA_TASK_ROOT}
+COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
+COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
 
 CMD ["app_api_handler.handler"]
 
