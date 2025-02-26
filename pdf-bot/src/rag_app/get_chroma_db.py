@@ -13,8 +13,8 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 # Path to the Chroma database. Can be overridden by the CHROMA_PATH environment variable.
-CHROMA_PATH = os.environ.get("CHROMA_PATH", "../src/data/chroma")
-
+# CHROMA_PATH = os.environ.get("CHROMA_PATH", "../src/data/chroma")
+CHROMA_PATH  = os.path.join(os.getcwd(), "data/chroma")
 # Flag to check if the script is running in an AWS Lambda runtime using a container image.
 IS_USING_IMAGE_RUNTIME = bool(os.environ.get("IS_USING_IMAGE_RUNTIME", False))
 
