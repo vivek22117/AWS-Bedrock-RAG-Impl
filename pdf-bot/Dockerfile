@@ -29,6 +29,7 @@ COPY populate_database.py ${LAMBDA_TASK_ROOT}/
 # Copy only the required Python modules
 COPY src/ ${LAMBDA_TASK_ROOT}/
 
+ENTRYPOINT []
 CMD ["uvicorn", "app_api_handler:app", "--host", "0.0.0.0", "--port", "8000"]
 
 
