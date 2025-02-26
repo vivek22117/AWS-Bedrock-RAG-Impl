@@ -3,7 +3,7 @@ resource "docker_image" "rag_app" {
 
   build {
     context = ".."
-    dockerfile = "../../pdf-bot/Dockerfile"
+    dockerfile = "../../docker/Dockerfile"
     platform = "linux/amd64"
   }
 }
