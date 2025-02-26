@@ -13,7 +13,7 @@ def get_embedding_function():
     session = boto3.Session()  # This ensures it uses the IAM role from EC2
 
     embeddings = BedrockEmbeddings(
-        client=session.client("bedrock-runtime", region_name="us-east-1"),
+        client=session.client(region_name="ap-south-1"),
         model_id="amazon.titan-embed-text-v2:0"
     )
     return embeddings
