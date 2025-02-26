@@ -22,12 +22,10 @@ EXPOSE 8000
 ENV IS_USING_IMAGE_RUNTIME=True
 
 # Copy only specific files instead of everything
-COPY ./pdf-bot/Dockerfile ${LAMBDA_TASK_ROOT}/
-COPY ./pdf-bot/requirements.txt ${LAMBDA_TASK_ROOT}/
-COPY ./pdf-bot/populate_database.py ${LAMBDA_TASK_ROOT}/
+COPY populate_database.py ${LAMBDA_TASK_ROOT}/
 
 # Copy only the required Python modules
-COPY ./pdf-bot/src/ ${LAMBDA_TASK_ROOT}/
+COPY ./src/ ${LAMBDA_TASK_ROOT}/
 
 CMD ["app_api_handler.handler"]
 
