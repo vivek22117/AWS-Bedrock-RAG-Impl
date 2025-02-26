@@ -11,7 +11,7 @@ module "rag_processor" {
   description              = var.description
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
-  lambda_image_uri         = "${data.terraform_remote_state.dd_sol_rag_ecr_image_uri.outputs.ecr_registry_url}:latest"
+  lambda_image_uri         = docker_image.rag_app.name
 
   lambda_env_variables = {
     ENVIRONMENT     = var.environment

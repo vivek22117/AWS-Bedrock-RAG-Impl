@@ -40,6 +40,10 @@ terraform {
       source  = "hashicorp/tls"
       version = "~> 3.0"
     }
+    docker = {
+      source = "kreuzwerker/docker"
+      version = "3.0.3"
+    }
   }
   required_version = ">= 1.5.7"
 
@@ -50,6 +54,10 @@ terraform {
     encrypt = "true"
   }
 
+}
+
+provider "docker" {
+  host = "unix:///var/run/docker.sock"
 }
 
 # used for accessing Account ID and ARN
