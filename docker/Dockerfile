@@ -25,7 +25,7 @@ ENV IS_USING_IMAGE_RUNTIME=True
 COPY ./pdf-bot/populate_database.py ${LAMBDA_TASK_ROOT}/
 
 # Copy only the required Python modules
-ADD ./pdf-bot/src ${LAMBDA_TASK_ROOT}/
+#COPY ./pdf-bot/src ${LAMBDA_TASK_ROOT}/
 
 CMD ["app_api_handler.handler"]
 
