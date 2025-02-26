@@ -41,6 +41,7 @@ class QueryResponse:
     sources: List[str]  # List of sources from which the context was retrieved.
 
 # Function to perform a retrieval-augmented generation (RAG) query.
+# Function to perform a retrieval-augmented generation (RAG) query.
 def query_rag(query_text: str) -> QueryResponse:
     logger.info("Starting query_rag function")
     
@@ -54,7 +55,6 @@ def query_rag(query_text: str) -> QueryResponse:
     logger.info(f"Retrieved {len(results)} results from similarity search")
     
     # Combine the content of the top results into a single context string.
-    # Separate each result with "---" for clarity.
     context_text = "\n\n---\n\n".join([doc.page_content for doc, _score in results])
     
     # Create a prompt using the defined template and the retrieved context.
@@ -66,18 +66,9 @@ def query_rag(query_text: str) -> QueryResponse:
     logger.info("Initializing Bedrock text generation model")
     model = ChatBedrock(model_id=BEDROCK_TEXT_MODEL_ID)  # ✅ Use the correct Titan model
     
-    # ✅ Add textGenerationConfig (required for Titan text models)
-    payload = {"inputText": prompt}
-    if "amazon.titan-text-express-v1" in BEDROCK_TEXT_MODEL_ID:
-        payload["textGenerationConfig"] = {
-            "maxTokenCount": 200,
-            "temperature": 0.7,
-            "topP": 0.9
-        }
-
-    # Invoke the model with the prompt to generate a response.
+    # ✅ Invoke with a string (not a dictionary!)
     logger.info("Invoking model with generated prompt")
-    response = model.invoke(payload)  # ✅ Ensure correct payload structure
+    response = model.invoke(prompt)  # ✅ Fix: Pass prompt directly as a string
     response_text = response.content  # Extract the response text.
     logger.info("Model invocation complete")
     
@@ -92,3 +83,4 @@ def query_rag(query_text: str) -> QueryResponse:
         response_text=response_text,
         sources=sources
     )
+
