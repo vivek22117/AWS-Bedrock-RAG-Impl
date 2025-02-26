@@ -30,6 +30,8 @@ COPY populate_database.py ${LAMBDA_TASK_ROOT}/
 COPY src/ ${LAMBDA_TASK_ROOT}/
 
 
+
 CMD ["app_api_handler.handler"]
+
 
 
