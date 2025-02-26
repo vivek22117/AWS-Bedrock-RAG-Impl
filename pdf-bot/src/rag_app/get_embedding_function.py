@@ -7,7 +7,8 @@ region = os.environ.get("REGION", "ap-south-1")
 
 def get_embedding_function():
     # Create a Bedrock Runtime client without explicitly creating a session
-    bedrock_client = boto3.client("bedrock-runtime", region_name=region)
+    session = boto3.Session(region_name=region)
+    bedrock_client = session.client("bedrock-runtime", region_name=region)
 
     embeddings = BedrockEmbeddings(
         client=bedrock_client,
