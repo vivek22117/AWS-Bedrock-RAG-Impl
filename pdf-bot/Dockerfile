@@ -22,13 +22,13 @@ EXPOSE 8000
 ENV IS_USING_IMAGE_RUNTIME=True
 
 # Copy only specific files instead of everything
+COPY Dockerfile ${LAMBDA_TASK_ROOT}/
+COPY requirements.txt ${LAMBDA_TASK_ROOT}/
 COPY populate_database.py ${LAMBDA_TASK_ROOT}/
 
 # Copy only the required Python modules
-# Copy all files in ./src
-COPY src/* ${LAMBDA_TASK_ROOT}
-COPY src/rag_app ${LAMBDA_TASK_ROOT}/rag_app
-COPY src/data/chroma ${LAMBDA_TASK_ROOT}/data/chroma
+COPY src/ ${LAMBDA_TASK_ROOT}/
+
 
 CMD ["app_api_handler.handler"]
 
