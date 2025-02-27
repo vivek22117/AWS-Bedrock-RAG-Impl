@@ -40,6 +40,8 @@ def query_rag(query_text: str) -> QueryResponse:
     
     try:
         db = get_chroma_db()
+        logger.debug(f"dB: {db}")
+
         results = db.similarity_search_with_score(query_text, k=3)
         context_text = "\n\n---\n\n".join([doc.page_content for doc, _ in results])
         
@@ -48,7 +50,9 @@ def query_rag(query_text: str) -> QueryResponse:
         
         logger.debug(f"Generated prompt: {prompt}")
         
-        model = ChatBedrock(model_id=BEDROCK_MODEL_ID)
+        # Initialize the Bedrock model
+        model = ChatBedrock(model_id=BEDROCK_MODEL_ID, region_name="ap-south-1")
+
         response = model.invoke(prompt)
         response_text = response.content
         
