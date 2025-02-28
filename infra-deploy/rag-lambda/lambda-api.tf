@@ -4,7 +4,8 @@
 module "rag_api_processor" {
   depends_on = [
     module.rag_processor,
-    module.rag_user_request_table
+    module.rag_user_request_table,
+    docker_registry_image.rag_app_image
   ]
   source = "../../aws-infra/lambda"
 
