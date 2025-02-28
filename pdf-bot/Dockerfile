@@ -29,6 +29,7 @@ COPY populate_database.py ${LAMBDA_TASK_ROOT}/
 # Copy only the required Python modules
 COPY src/ ${LAMBDA_TASK_ROOT}/
 
+
 CMD ["app_api_handler.handler"]
 
 

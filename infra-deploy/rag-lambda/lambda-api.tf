@@ -4,7 +4,8 @@
 module "rag_api_processor" {
   depends_on = [
     module.rag_processor,
-    module.rag_user_request_table
+    module.rag_user_request_table,
+    docker_registry_image.rag_app_image
   ]
   source = "../../aws-infra/lambda"
 
@@ -15,7 +16,7 @@ module "rag_api_processor" {
   description              = var.description
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
-  lambda_image_uri         = "${data.terraform_remote_state.dd_sol_rag_ecr_image_uri.outputs.ecr_registry_url}:latest"
+  lambda_image_uri         = docker_image.rag_app.name
 
   lambda_env_variables = {
     ENVIRONMENT               = var.environment
@@ -24,6 +25,7 @@ module "rag_api_processor" {
     TZ                        = "Asia/Kolkata"
     RESEARCH_DOC_S3           = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
     RAG_PROCESSOR_LAMBDA_NAME = module.rag_processor.lambda_fun_name
+    TABLE_NAME                = module.rag_user_request_table.dynamo_db_name
   }
 
   lambda_package_s3_bucket     = aws_s3_object.dd_sol_rag_api_package.bucket
