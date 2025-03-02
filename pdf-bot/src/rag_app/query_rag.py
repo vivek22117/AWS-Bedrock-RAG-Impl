@@ -5,7 +5,6 @@ from typing import List
 
 from langchain.prompts import ChatPromptTemplate
 from langchain_aws import ChatBedrock
-from langchain.schema import HumanMessage  # Required for Claude models
 
 from rag_app.get_chroma_db import get_chroma_db
 
@@ -67,7 +66,7 @@ def query_rag(query_text: str) -> QueryResponse:
     try:
         # Invoke Claude model with correctly formatted input.
         logger.info("Invoking model with generated prompt")
-        response = model.invoke(HumanMessage(content=prompt))
+        response = model.invoke(prompt)
         response_text = response.content  # Extract the response text.
         logger.info("Model invocation complete")
 
