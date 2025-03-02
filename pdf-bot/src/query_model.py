@@ -11,8 +11,8 @@ import boto3
 from botocore.exceptions import ClientError
 from pydantic import BaseModel, Field
 
-TABLE_NAME = os.environ.get("TABLE_NAME")  # add table name
-
+# TABLE_NAME = os.environ.get("TABLE_NAME")  # add table name
+TABLE_NAME = "prod-dd-sol-rag-usr-request-table"
 # Configure logging
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
