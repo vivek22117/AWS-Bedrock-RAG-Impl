@@ -2,7 +2,7 @@ import sys
 import os
 
 # Ensure 'src/' (parent directory) is in sys.path
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'rag_app')))
 
 # Now import modules
 from query_model import QueryModel
