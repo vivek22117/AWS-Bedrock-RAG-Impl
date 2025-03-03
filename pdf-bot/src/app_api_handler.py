@@ -6,7 +6,7 @@ import logging
 import os
 import boto3
 import uvicorn
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, UploadFile, HTTPException
 from mangum import Mangum
 from pydantic import BaseModel
 
@@ -49,11 +49,19 @@ def get_query_endpoint(query_id: str) -> str | None:
 
 
 @app.post("/upload-research-doc")
-def upload_doc(file: UploadFile = File(...)):
+async def upload_doc(file: UploadFile = File(...)):
     try:
-        logging.info(f"uploading file {file.filename}")
-        # Upload file to S3
-        file_content = file.file.read()
+        if not file:
+            raise HTTPException(status_code=400, detail="No file provided")
+
+        logging.info(f"Uploading file: {file.filename}, Content-Type: {file.content_type}")
+
+        # Read file content
+        file_content = await file.read()
+        if not file_content:
+            raise HTTPException(status_code=400, detail="Uploaded file is empty")
+
+        # Upload to S3
         s3_client.put_object(
             Bucket=s3_bucket_name,
             Key=file.filename,
@@ -61,12 +69,21 @@ def upload_doc(file: UploadFile = File(...)):
             ContentType=file.content_type
         )
 
+        logging.info(f"File '{file.filename}' uploaded successfully to {s3_bucket_name}")
+
         return {
             "message": f"File '{file.filename}' uploaded successfully.",
             "status": "success"
         }
+    
+    except HTTPException as e:
+        logging.error(f"HTTP Error: {e.detail}")
+        raise e
+    
     except Exception as e:
-        return {"error": str(e), "status": "failure"}
+        logging.error(f"Unexpected error: {str(e)}")
+        raise HTTPException(status_code=500, detail="Internal Server Error")
+
 
 
 @app.post("/submit_query")
