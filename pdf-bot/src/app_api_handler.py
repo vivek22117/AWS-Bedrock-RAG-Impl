@@ -13,6 +13,7 @@ from pydantic import BaseModel
 from helper import create_expiry
 from query_model import QueryModel
 from rag_app.query_rag import query_rag
+from logger_module import logger, log_function_call
 
 WORKER_LAMBDA_NAME = os.environ.get("RAG_PROCESSOR_LAMBDA_NAME", None)
 
@@ -25,10 +26,6 @@ s3_client = boto3.client("s3", region_name=s3_region)
 
 app = FastAPI()
 handler = Mangum(app)  # Entry point for AWS Lambda.
-
-# Configure logging
-logger = logging.getLogger()
-logger.setLevel(logging.INFO)
 
 
 class SubmitQueryRequest(BaseModel):
@@ -47,11 +44,11 @@ def get_query_endpoint(query_id: str) -> str | None:
         return query.answer_text
     return None
 
-
+@log_function_call
 @app.get("/upload-research-doc")
 def upload_doc(file: UploadFile = File(...)):
     try:
-        logging.info(f"uploading file {file.filename}")
+        logger.info(f"uploading file {file.filename}")
         # Upload file to S3
         file_content = file.file.read()
         s3_client.put_object(
@@ -67,7 +64,6 @@ def upload_doc(file: UploadFile = File(...)):
         }
     except Exception as e:
         return {"error": str(e), "status": "failure"}
-
 
 @app.post("/submit_query")
 def submit_query_endpoint(request: SubmitQueryRequest) -> QueryModel:
@@ -90,6 +86,7 @@ def submit_query_endpoint(request: SubmitQueryRequest) -> QueryModel:
     return new_query
 
 
+@log_function_call
 def invoke_worker(query: QueryModel):
     # Initialize the Lambda client
     lambda_client = boto3.client("lambda")
@@ -104,7 +101,7 @@ def invoke_worker(query: QueryModel):
         Payload=json.dumps(payload),
     )
 
-    logging.info(f"✅ Worker Lambda invoked: {response}")
+    logger.info(f"✅ Worker Lambda invoked: {response}")
 
 
 if __name__ == "__main__":
