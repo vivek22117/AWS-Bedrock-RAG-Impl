@@ -51,7 +51,7 @@ def get_query_endpoint(query_id: str) -> str | None:
 @app.get("/upload-research-doc")
 def upload_doc(file: UploadFile = File(...)):
     try:
-
+        logging.info(f"uploading file {file.filename}")
         # Upload file to S3
         file_content = file.file.read()
         s3_client.put_object(
