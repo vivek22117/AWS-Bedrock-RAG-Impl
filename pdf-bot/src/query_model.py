@@ -27,6 +27,8 @@ class QueryModel(BaseModel):
     @classmethod
     def get_table(cls):
         """Returns the DynamoDB table resource."""
+    def get_table(cls):
+        """Returns the DynamoDB table resource."""
         dynamodb = boto3.resource("dynamodb")
         return dynamodb.Table(TABLE_NAME)
 
@@ -39,11 +41,22 @@ class QueryModel(BaseModel):
 
         return item
 
+    def as_ddb_item(self):
+        """Converts the object to a DynamoDB-compatible item."""
+        item = {k: v for k, v in self.dict().items() if v is not None}
+        
+        # Ensure requestId is present in DynamoDB, mapped from query_id
+        item["requestId"] = item["query_id"]  
+
+        return item
+
     def put_item(self):
+        """Inserts the item into DynamoDB."""
         """Inserts the item into DynamoDB."""
         item = self.as_ddb_item()
         try:
-            logging.info(f"Item : {item}")
+
+            logger.info(f"Putting item in DynamoDB: {item}")
             response = QueryModel.get_table().put_item(Item=item)
             logger.info(f"DynamoDB Response: {response}")
         except ClientError as e:
