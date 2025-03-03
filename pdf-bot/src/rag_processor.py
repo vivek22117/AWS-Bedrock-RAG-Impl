@@ -1,11 +1,16 @@
 import sys
 import os
+
+# Ensure 'src/' (parent directory) is in sys.path
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+# Now import modules
 from query_model import QueryModel
 from rag_app.query_rag import query_rag
 from helper import create_expiry
 from logger_module import logger, log_function_call
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'rag_app')))
+
 
 @log_function_call
 def handler(event, context):
