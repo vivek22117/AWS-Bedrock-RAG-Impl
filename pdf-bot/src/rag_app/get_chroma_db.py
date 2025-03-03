@@ -1,28 +1,25 @@
 # This file initializes and handles the Chroma vector store.
 
-import logging
 from langchain_community.vectorstores import Chroma  # Chroma is a vector database.
 import shutil  # Provides functions to copy files and directories.
 import sys  
 import os  
 from rag_app.get_embedding_function import get_embedding_function  # Function to generate embeddings for Chroma.
 
-# Configure logging
-logger = logging.getLogger(__name__)
-logger.setLevel(logging.INFO)
-handler = logging.StreamHandler()
-formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
-handler.setFormatter(formatter)
-logger.addHandler(handler)
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+# Now import the logger
+from logger_module import logger, log_function_call 
 
 # Path to the Chroma database. Can be overridden by the CHROMA_PATH environment variable.
 CHROMA_PATH  = os.path.join(os.getcwd(), "data/chroma")
+
 # Flag to check if the script is running in an AWS Lambda runtime using a container image.
 IS_USING_IMAGE_RUNTIME = bool(os.environ.get("IS_USING_IMAGE_RUNTIME", False))
 
 # Singleton instance of the Chroma database to avoid reinitialization.
 CHROMA_DB_INSTANCE = None  
 
+@log_function_call
 def get_chroma_db():
     """
     Initializes and returns a singleton instance of the Chroma database.
@@ -50,6 +47,7 @@ def get_chroma_db():
 
     return CHROMA_DB_INSTANCE  # Return the singleton ChromaDB instance.
 
+@log_function_call
 def copy_chroma_to_tmp():
     """
     Copies the Chroma database from the persistent directory to a writable temporary directory.
@@ -68,6 +66,7 @@ def copy_chroma_to_tmp():
     else:
         logger.info(f"✅ ChromaDB already exists in {dst_chroma_path}, skipping copy.")
 
+@log_function_call
 def get_runtime_chroma_path():
     """
     Returns the runtime path for the Chroma database.
