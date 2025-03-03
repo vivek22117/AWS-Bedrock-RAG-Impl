@@ -34,6 +34,7 @@ data "template_file" "lambda_policy_template" {
     course_reg_data_bucket           = var.dd_sol_rag_data_bucket
     aws_region                       = var.default_region
     account_id                       = var.aws_account_id
+    env                              = var.environment
   })
 }
 

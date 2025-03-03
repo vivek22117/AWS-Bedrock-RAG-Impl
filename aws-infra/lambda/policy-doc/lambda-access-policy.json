@@ -90,7 +90,7 @@
       "Sid": "AllowRagProcessorInvocation",
       "Effect": "Allow",
       "Action": "lambda:InvokeFunction",
-      "Resource": "arn:aws:lambda:${aws_region}:${account_id}:function:rag-*"
+      "Resource": "arn:aws:lambda:${aws_region}:${account_id}:function:${env}-rag-*"
     }
   ]
 }
