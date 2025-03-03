@@ -48,7 +48,7 @@ def get_query_endpoint(query_id: str) -> str | None:
     return None
 
 
-@app.get("/upload-research-doc")
+@app.post("/upload-research-doc")
 def upload_doc(file: UploadFile = File(...)):
     try:
         logging.info(f"uploading file {file.filename}")
