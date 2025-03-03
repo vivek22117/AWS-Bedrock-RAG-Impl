@@ -6,19 +6,16 @@ import logging
 from query_model import QueryModel
 from rag_app.query_rag import query_rag
 from helper import create_expiry
+from logger_module import logger, log_function_call
 
-
-logger = logging.getLogger()
-logger.setLevel(logging.INFO)
-
-
+@log_function_call
 def handler(event, context):
     """
     AWS Lambda handler function.
     Parses the incoming event, processes the query using the RAG model, 
     and updates the corresponding item in the database.
     """
-    logging.info("Lambda function started.")
+    logger.info("Lambda function started.")
     try:
         # Validate event data.
         if 'query_text' not in event:
@@ -26,15 +23,15 @@ def handler(event, context):
 
         # Deserialize the event into a QueryModel object.
         query_item = QueryModel(**event)
-        logging.info(f"Processing query ID {query_item.id}: {query_item.query_text}")
+        logger.info(f"Processing query ID {query_item.id}: {query_item.query_text}")
 
         # Invoke the RAG model to process the query.
         invoke_rag(query_item)
     except Exception as e:
-        logging.error(f"Error processing query: {e}")
+        logger.error(f"Error processing query: {e}")
         raise
 
-
+@log_function_call
 def invoke_rag(query_item: QueryModel):
     """
     Invokes the RAG model with the provided query text, processes the response,
@@ -58,19 +55,19 @@ def invoke_rag(query_item: QueryModel):
         query_item.put_item()  # Save the updated item back to the database.
 
         # Log the success of the update.
-        logging.info(f"✅ Item updated successfully: {query_item}")
+        logger.info(f"✅ Item updated successfully: {query_item}")
         return query_item
     except Exception as e:
-        logging.error(f"Error invoking RAG model: {e}")
+        logger.error(f"Error invoking RAG model: {e}")
         raise
 
-
+@log_function_call
 def main():
     """
     Main function for local testing.
     Demonstrates invoking the RAG model with a sample query.
     """
-    logging.info("Running example RAG call.")
+    logger.info("Running example RAG call.")
 
     # Create a test query item.
     query_item = QueryModel(
@@ -79,7 +76,7 @@ def main():
 
     # Invoke the RAG model and log the response.
     response = invoke_rag(query_item)
-    logging.info(f"Received response: {response}")
+    logger.info(f"Received response: {response}")
 
 
 # # Uncomment the following lines for local testing:
