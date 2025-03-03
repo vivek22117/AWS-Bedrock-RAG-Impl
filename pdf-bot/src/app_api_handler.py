@@ -1,9 +1,8 @@
 # FastAPI application and Lambda integration
 # This file contains the FastAPI app that provides the API for interacting with the system.
 # app_api_handler.py
-import json
-import logging
 import os
+import json
 import boto3
 import uvicorn
 from fastapi import FastAPI, File, UploadFile

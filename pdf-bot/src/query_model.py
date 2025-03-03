@@ -1,4 +1,3 @@
-import logging
 import os
 import time
 import uuid
@@ -7,13 +6,12 @@ import boto3
 from botocore.exceptions import ClientError
 from pydantic import BaseModel, Field
 from helper import create_expiry
+from logger_module import logger, log_function_call
 
 # Set the DynamoDB table name
 TABLE_NAME = "prod-dd-sol-rag-usr-request-table"  
 
-# Configure logging
-logger = logging.getLogger()
-logger.setLevel(logging.INFO)
+
 
 class QueryModel(BaseModel):
     query_id: str = Field(default_factory=lambda: uuid.uuid4().hex)
@@ -38,7 +36,7 @@ class QueryModel(BaseModel):
         item["requestId"] = item["query_id"]  
 
         return item
-
+    @log_function_call
     def put_item(self):
         """Inserts the item into DynamoDB."""
         item = self.as_ddb_item()
@@ -49,7 +47,7 @@ class QueryModel(BaseModel):
         except ClientError as e:
             logger.error("DynamoDB ClientError: %s", e.response["Error"]["Message"])
             raise e
-
+    @log_function_call
     @classmethod
     def get_item(cls, query_id: str) -> Optional["QueryModel"]:
         """Fetches an item from DynamoDB by query_id (which is stored as requestId)."""
