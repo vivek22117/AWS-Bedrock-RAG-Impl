@@ -27,8 +27,6 @@ class QueryModel(BaseModel):
     @classmethod
     def get_table(cls):
         """Returns the DynamoDB table resource."""
-    def get_table(cls):
-        """Returns the DynamoDB table resource."""
         dynamodb = boto3.resource("dynamodb")
         return dynamodb.Table(TABLE_NAME)
 
