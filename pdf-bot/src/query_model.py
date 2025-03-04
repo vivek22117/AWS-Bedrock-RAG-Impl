@@ -50,7 +50,6 @@ class QueryModel(BaseModel):
 
     def put_item(self):
         """Inserts the item into DynamoDB."""
-        """Inserts the item into DynamoDB."""
         item = self.as_ddb_item()
         try:
 
