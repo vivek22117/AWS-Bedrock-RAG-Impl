@@ -32,21 +32,11 @@ class QueryModel(BaseModel):
 
     def as_ddb_item(self):
         """Converts the object to a DynamoDB-compatible item."""
-        item = {k: v for k, v in self.dict().items() if v is not None}
-        
+        item = {k: v for k, v in self.dict().items() if v is not None}      
         # Ensure requestId is present in DynamoDB, mapped from query_id
         item["requestId"] = item["query_id"]  
-
         return item
 
-    def as_ddb_item(self):
-        """Converts the object to a DynamoDB-compatible item."""
-        item = {k: v for k, v in self.dict().items() if v is not None}
-        
-        # Ensure requestId is present in DynamoDB, mapped from query_id
-        item["requestId"] = item["query_id"]  
-
-        return item
 
     def put_item(self):
         """Inserts the item into DynamoDB."""
