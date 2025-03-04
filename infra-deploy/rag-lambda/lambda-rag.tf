@@ -5,8 +5,9 @@ module "rag_processor" {
   ]
   source = "../../aws-infra/lambda"
 
-  environment = var.environment
-  common_tags = var.common_tags
+  environment    = var.environment
+  common_tags    = var.common_tags
+  aws_account_id = data.aws_caller_identity.current.account_id
 
   component_name           = "rag-processor"
   description              = var.description

@@ -4,6 +4,10 @@ variable "default_region" {
   default = "ap-south-1"
 }
 
+variable "aws_account_id" {
+  type    = number
+}
+
 variable "environment" {
   type        = string
   description = "Environment to be configured 'dev', 'qa', 'prod'"

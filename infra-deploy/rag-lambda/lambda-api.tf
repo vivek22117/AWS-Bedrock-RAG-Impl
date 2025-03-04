@@ -11,6 +11,7 @@ module "rag_api_processor" {
 
   environment = var.environment
   common_tags = var.common_tags
+  aws_account_id = data.aws_caller_identity.current.account_id
 
   component_name           = "rag-api"
   description              = var.description
