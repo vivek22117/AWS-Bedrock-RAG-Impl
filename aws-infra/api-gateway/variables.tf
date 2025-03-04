@@ -26,6 +26,11 @@ variable "post_pdf_upload_path" {
   description = "URL path to get upload resume!"
 }
 
+variable "get_query_path" {
+  type        = string
+  description = "URL path to get upload resume!"
+}
+
 #########========================================#############
 
 variable "dd_sol_rag_lambda_function_uri" {
