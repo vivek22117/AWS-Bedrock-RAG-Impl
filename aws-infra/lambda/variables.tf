@@ -31,7 +31,7 @@ variable "lambda_image_uri" {
 }
 
 variable "container_command" {
-  type = string
+  type = list(string)
   description = "Lambda docker image command to be executed while invoking"
 }
 
