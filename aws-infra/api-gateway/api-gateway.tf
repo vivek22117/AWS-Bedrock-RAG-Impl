@@ -251,7 +251,7 @@ resource "aws_api_gateway_integration" "get_query_api_integration" {
   http_method = aws_api_gateway_method.query_method_GET.http_method
 
   type                    = "AWS_PROXY"
-  integration_http_method = "GET"
+  integration_http_method = "POST"
   uri                     = var.dd_sol_rag_lambda_function_uri
 }
 
