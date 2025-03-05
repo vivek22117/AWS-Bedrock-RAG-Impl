@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from helper import create_expiry
 
 # Set the DynamoDB table name
-TABLE_NAME = os.environ.get("TABLE_NAME")  
+TABLE_NAME = os.environ.get("TABLE_NAME", "prod-dd-sol-rag-usr-request-table")  
 
 # Configure logging
 logger = logging.getLogger()
@@ -44,7 +44,9 @@ class QueryModel(BaseModel):
         try:
 
             logger.info(f"Putting item in DynamoDB: {item}")
-            response = QueryModel.get_table().put_item(Item=item)
+            table    = QueryModel.get_table()
+            logger.info(f"table object : {table}")
+            response = table.put_item(Item=item)
             logger.info(f"DynamoDB Response: {response}")
         except ClientError as e:
             logger.error("DynamoDB ClientError: %s", e.response["Error"]["Message"])
