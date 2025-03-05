@@ -10,7 +10,7 @@ from langchain_community.document_loaders import S3DirectoryLoader  # For loadin
 from langchain_community.vectorstores import Chroma  # Chroma is used as a vector database.
 from langchain_text_splitters import RecursiveCharacterTextSplitter  # For splitting text into manageable chunks.
 
-from rag_app.get_embedding_function import get_embedding_function
+from src.rag_app.get_embedding_function import get_embedding_function
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
