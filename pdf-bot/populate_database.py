@@ -19,7 +19,7 @@ logger.setLevel(logging.INFO)
 CHROMA_PATH = "src/data/chroma"
 
 # Fetch RESEARCH_DOC_S3 from environment variables
-DATA_SOURCE_PATH = os.environ.get("RESEARCH_DOC_S3")
+DATA_SOURCE_PATH = "prod-dd-sol-rag-data-512283063843-ap-south-1"
 
 def main():
     """
@@ -163,5 +163,5 @@ def clear_database():
     else:
         logging.warning(f"No database found at {CHROMA_PATH} to clear.")  # Log if no database exists.
 
-# if __name__ == "__main__":
-#     main()  # Run the script's main function when executed directly.
+if __name__ == "__main__":
+    main()  # Run the script's main function when executed directly.
