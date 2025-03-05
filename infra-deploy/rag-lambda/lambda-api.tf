@@ -9,8 +9,8 @@ module "rag_api_processor" {
   ]
   source = "../../aws-infra/lambda"
 
-  environment = var.environment
-  common_tags = var.common_tags
+  environment    = var.environment
+  common_tags    = var.common_tags
   aws_account_id = data.aws_caller_identity.current.account_id
 
   component_name           = "rag-api"
@@ -18,6 +18,7 @@ module "rag_api_processor" {
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
   lambda_image_uri         = docker_image.rag_app.name
+  container_command        = ["app_api_handler.handler"]
 
   lambda_env_variables = {
     ENVIRONMENT               = var.environment

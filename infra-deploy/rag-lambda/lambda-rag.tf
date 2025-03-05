@@ -14,6 +14,7 @@ module "rag_processor" {
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
   lambda_image_uri         = docker_image.rag_app.name
+  container_command        = ["rag_processor.handler"]
 
   lambda_env_variables = {
     ENVIRONMENT     = var.environment
