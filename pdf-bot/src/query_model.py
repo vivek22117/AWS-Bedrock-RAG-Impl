@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from helper import create_expiry
 
 # Set the DynamoDB table name
-TABLE_NAME = os.environ.get("TABLE_NAME")  
+TABLE_NAME = os.environ.get("TABLE_NAME", "prod-dd-sol-rag-usr-request-table")  
 
 # Configure logging
 logger = logging.getLogger()
