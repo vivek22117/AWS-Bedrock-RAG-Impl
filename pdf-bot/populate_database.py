@@ -16,12 +16,12 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 # Paths for the Chroma database and the source data directory.
-CHROMA_PATH = "src/data/chroma"
+CHROMA_PATH = "data/chroma"
 
 # Fetch RESEARCH_DOC_S3 from environment variables
 DATA_SOURCE_PATH = os.environ.get("RESEARCH_DOC_S3")
 
-def main():
+def populate_data():
     """
     Main entry point for the script.
     Handles resetting the database, loading documents, splitting them, and adding to Chroma.
@@ -163,5 +163,5 @@ def clear_database():
     else:
         logging.warning(f"No database found at {CHROMA_PATH} to clear.")  # Log if no database exists.
 
-if __name__ == "__main__":
-    main()  # Run the script's main function when executed directly.
+# if __name__ == "__main__":
+#     main()  # Run the script's main function when executed directly.
