@@ -16,7 +16,7 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 # Paths for the Chroma database and the source data directory.
-CHROMA_PATH = "data/chroma"
+CHROMA_PATH = "/tmp//var/task/data/chroma"
 
 # Fetch RESEARCH_DOC_S3 from environment variables
 DATA_SOURCE_PATH = os.environ.get("RESEARCH_DOC_S3")
