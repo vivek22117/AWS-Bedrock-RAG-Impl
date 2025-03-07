@@ -55,7 +55,7 @@ def load_documents():
         # Validate DATA_SOURCE_PATH
         if not DATA_SOURCE_PATH:
             raise ValueError("DATA_SOURCE_PATH is not set. Please check your environment variables.")
-        
+        logging.info("loading documents.")
         # Initialize the loader with the source path
         document_loader = S3DirectoryLoader(DATA_SOURCE_PATH)
         documents = document_loader.load()
