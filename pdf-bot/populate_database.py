@@ -58,6 +58,7 @@ def load_documents():
         logging.info("loading documents.")
         # Initialize the loader with the source path
         document_loader = S3DirectoryLoader(DATA_SOURCE_PATH)
+        logging.info("Loading continued.")
         documents = document_loader.load()
 
         # Log the number of loaded documents
