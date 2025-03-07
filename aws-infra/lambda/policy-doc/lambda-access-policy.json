@@ -15,33 +15,13 @@
     {
       "Effect": "Allow",
       "Action": [
-        "s3:Get*",
         "s3:Put*",
-        "s3:List*"
-      ],
-      "Resource": [
-        "arn:aws:s3:::${package_s3_bucket}",
-        "arn:aws:s3:::${package_s3_bucket}/*"
-      ]
-    },
-    {
-      "Effect": "Allow",
-      "Action": [
-        "s3:Put*",
-        "s3:List*"
-      ],
-      "Resource": [
-        "arn:aws:s3:::${course_reg_data_bucket}",
-        "arn:aws:s3:::${course_reg_data_bucket}/*"
-      ]
-    },
-    {
-      "Effect": "Allow",
-      "Action": [
+        "s3:List*",
         "s3:Get*"
       ],
       "Resource": [
-        "arn:aws:s3:::${course_reg_data_bucket}/reg-broucher/*"
+        "arn:aws:s3:::${dd_sol_rag_data_bucket}",
+        "arn:aws:s3:::${dd_sol_rag_data_bucket}/*"
       ]
     },
     {
