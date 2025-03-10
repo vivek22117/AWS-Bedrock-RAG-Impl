@@ -70,7 +70,7 @@ async def upload_doc(file: UploadFile = File(...)):
         )
 
         logging.info(f"File '{file.filename}' uploaded successfully to {s3_bucket_name}")
-        populate_data()
+        # populate_data()
         return {
             "message": f"File '{file.filename}' uploaded successfully.",
             "status": "success"
