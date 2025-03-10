@@ -49,7 +49,7 @@ def get_query_endpoint(query_id: str) -> str | None:
 
 
 @app.post("/upload-research-doc")
-async def upload_doc(file: UploadFile = File(...)):
+async def upload_doc(file: bytes = File(...), filename: str = "uploaded_file.pdf"):
     try:
         if not file:
             raise HTTPException(status_code=400, detail="No file provided")
