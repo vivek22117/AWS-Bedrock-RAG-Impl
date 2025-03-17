@@ -21,7 +21,7 @@ CHROMA_PATH = "src/data/chroma"
 # Fetch RESEARCH_DOC_S3 from environment variables
 DATA_SOURCE_PATH = os.environ.get("RESEARCH_DOC_S3")
 
-def main():
+def populate_data():
     """
     Main entry point for the script.
     Handles resetting the database, loading documents, splitting them, and adding to Chroma.

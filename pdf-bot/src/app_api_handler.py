@@ -9,7 +9,7 @@ import uvicorn
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from mangum import Mangum
 from pydantic import BaseModel
-
+from populate_database import populate_data
 from helper import create_expiry
 from query_model import QueryModel
 from rag_app.query_rag import query_rag
@@ -71,7 +71,7 @@ async def upload_doc(file: UploadFile = File(...)):
         )
 
         logging.info(f"File '{file.filename}' uploaded successfully to {s3_bucket_name}")
-
+        populate_data()
         return {
             "message": f"File '{file.filename}' uploaded successfully.",
             "status": "success"
