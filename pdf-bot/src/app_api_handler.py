@@ -17,7 +17,8 @@ from rag_app.query_rag import query_rag
 WORKER_LAMBDA_NAME = os.environ.get("RAG_PROCESSOR_LAMBDA_NAME", None)
 
 # AWS S3 Configuration
-s3_bucket_name = os.environ.get("RESEARCH_DOC_S3")
+# s3_bucket_name = os.environ.get("RESEARCH_DOC_S3")
+s3_bucket_name = "prod-dd-sol-rag-data-512283063843-ap-south-1"
 s3_region = "ap-south-1"
 
 # Initialize S3 Client
