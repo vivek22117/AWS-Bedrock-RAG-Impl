@@ -14,12 +14,14 @@ module "rag_processor" {
   processor_lambda_memory  = var.processor_lambda_memory
   processor_lambda_timeout = var.processor_lambda_timeout
   lambda_image_uri         = docker_image.rag_app.name
+  container_command        = ["rag_processor.handler"]
 
   lambda_env_variables = {
     ENVIRONMENT     = var.environment
     REGION          = var.default_region
     TZ              = "Asia/Kolkata"
     RESEARCH_DOC_S3 = data.terraform_remote_state.s3_buckets.outputs.dd_sol_rag_data_s3_name
+    TABLE_NAME      = module.rag_user_request_table.dynamo_db_name
   }
 
   lambda_package_s3_bucket     = aws_s3_object.dd_sol_rag_api_package.bucket

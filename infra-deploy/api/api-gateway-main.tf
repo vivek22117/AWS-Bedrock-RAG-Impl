@@ -19,4 +19,5 @@ module "rag_api" {
 
   post_pdf_upload_path  = "upload-research-doc"
   post_rag_request_path = "submit_query"
+  get_query_path        = "get_query"
 }

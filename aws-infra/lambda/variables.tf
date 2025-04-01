@@ -30,6 +30,11 @@ variable "lambda_image_uri" {
   description = "AWS ECR repo URI holding lambda image"
 }
 
+variable "container_command" {
+  type = list(string)
+  description = "Lambda docker image command to be executed while invoking"
+}
+
 variable "processor_lambda_memory" {
   type        = string
   description = "Lambda memory size"

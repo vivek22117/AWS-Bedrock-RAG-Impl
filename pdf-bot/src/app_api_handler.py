@@ -9,7 +9,7 @@ import uvicorn
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from mangum import Mangum
 from pydantic import BaseModel
-
+from populate_database import populate_data
 from helper import create_expiry
 from query_model import QueryModel
 from rag_app.query_rag import query_rag
@@ -49,28 +49,20 @@ def get_query_endpoint(query_id: str) -> str | None:
 
 
 @app.post("/upload-research-doc")
-async def upload_doc(file: UploadFile = File(...)):
+def upload_doc(file: UploadFile = File(...)):
     try:
-        if not file:
-            raise HTTPException(status_code=400, detail="No file provided")
-
-        logging.info(f"Uploading file: {file.filename}, Content-Type: {file.content_type}")
-
-        # Read file content
-        file_content = await file.read()
-        if not file_content:
-            raise HTTPException(status_code=400, detail="Uploaded file is empty")
-
-        # Upload to S3
+        logging.info(f"uploading file {file.filename}")
+        # Upload file to S3
+        file_content = file.file.read()
         s3_client.put_object(
             Bucket=s3_bucket_name,
             Key=file.filename,
             Body=file_content,
             ContentType=file.content_type
         )
-
-        logging.info(f"File '{file.filename}' uploaded successfully to {s3_bucket_name}")
-
+        logging.info("Populating database....")
+        populate_data()
+        logging.info("Populating database....Ran successfully")
         return {
             "message": f"File '{file.filename}' uploaded successfully.",
             "status": "success"

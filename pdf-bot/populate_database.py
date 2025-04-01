@@ -16,12 +16,12 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 # Paths for the Chroma database and the source data directory.
-CHROMA_PATH = "src/data/chroma"
+CHROMA_PATH = "/tmp//var/task/data/chroma"
 
 # Fetch RESEARCH_DOC_S3 from environment variables
 DATA_SOURCE_PATH = os.environ.get("RESEARCH_DOC_S3")
 
-def main():
+def populate_data():
     """
     Main entry point for the script.
     Handles resetting the database, loading documents, splitting them, and adding to Chroma.
@@ -55,9 +55,10 @@ def load_documents():
         # Validate DATA_SOURCE_PATH
         if not DATA_SOURCE_PATH:
             raise ValueError("DATA_SOURCE_PATH is not set. Please check your environment variables.")
-        
+        logging.info("loading documents.")
         # Initialize the loader with the source path
         document_loader = S3DirectoryLoader(DATA_SOURCE_PATH)
+        logging.info("Loading continued.")
         documents = document_loader.load()
 
         # Log the number of loaded documents

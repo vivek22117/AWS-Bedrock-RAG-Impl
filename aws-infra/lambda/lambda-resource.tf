@@ -9,6 +9,9 @@ resource "aws_lambda_function" "lambda_processor" {
 
   package_type = "Image"
   image_uri    = var.lambda_image_uri
+  image_config {
+    command = var.container_command
+  }
 
   memory_size = var.processor_lambda_memory
   timeout     = var.processor_lambda_timeout

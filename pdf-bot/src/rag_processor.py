@@ -19,6 +19,7 @@ def handler(event, context):
     and updates the corresponding item in the database.
     """
     logging.info("Lambda function started.")
+    logging.info(f"Event : {event}")
     try:
         # Validate event data.
         if 'query_text' not in event:
@@ -26,7 +27,7 @@ def handler(event, context):
 
         # Deserialize the event into a QueryModel object.
         query_item = QueryModel(**event)
-        logging.info(f"Processing query ID {query_item.id}: {query_item.query_text}")
+        logging.info(f"Processing query ID {query_item.query_id}: {query_item.query_text}")
 
         # Invoke the RAG model to process the query.
         invoke_rag(query_item)

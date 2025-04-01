@@ -31,7 +31,7 @@ data "template_file" "lambda_policy_template" {
 
   vars = merge(var.template_var_config, {
     urs_request_details_dynamodb_arn = var.urs_request_details_dynamodb_arn,
-    course_reg_data_bucket           = var.dd_sol_rag_data_bucket
+    dd_sol_rag_data_bucket           = var.dd_sol_rag_data_bucket
     aws_region                       = var.default_region
     account_id                       = var.aws_account_id
     env                              = var.environment
