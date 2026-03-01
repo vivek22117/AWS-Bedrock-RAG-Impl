@@ -1,6 +1,5 @@
 locals {
-  # Relative paths change if this configuration is
-  lambda_src_path = "${path.module}/../pdf-bot"
+  lambda_src_path = "${path.module}/../../pdf-bot"
 }
 
 ##########################################################
@@ -10,7 +9,7 @@ data "archive_file" "lambda_source_package" {
 
   type        = "zip"
   source_dir  = local.lambda_src_path
-  output_path = "${path.module}/../pdf-bot/package/lambda_processor.zip"
+  output_path = "${path.module}/lambda_processor.zip"
 
   excludes = [
     "__pycache__",

@@ -1,7 +1,7 @@
 FROM public.ecr.aws/lambda/python:3.11
 
 RUN yum update -y && \
-    yum install -y git wget gcc rustc rustup cargo libxml2-devel libxslt-devel libmagic-dev poppler-utils tesseract-ocr libreoffice pandoc && \
+    yum install -y git wget gcc rustc rustup cargo libxml2-devel libxslt-devel file-devel poppler-utils tesseract-ocr libreoffice pandoc && \
     yum clean all && \
     rm -rf /var/cache/yum
 
@@ -29,5 +29,6 @@ COPY populate_database.py ${LAMBDA_TASK_ROOT}/
 # Copy only the required Python modules
 COPY src/ ${LAMBDA_TASK_ROOT}/
 
+CMD ["app_api_handler.handler"]
 
 

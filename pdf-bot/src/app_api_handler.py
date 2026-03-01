@@ -1,38 +1,23 @@
-# FastAPI application and Lambda integration
-# This file contains the FastAPI app that provides the API for interacting with the system.
-# app_api_handler.py
-import json
 import logging
-import os
+
 import boto3
 import uvicorn
-from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from mangum import Mangum
-from pydantic import BaseModel
-from populate_database import populate_data
-from helper import create_expiry
-from query_model import QueryModel
-from rag_app.query_rag import query_rag
 
-WORKER_LAMBDA_NAME = os.environ.get("RAG_PROCESSOR_LAMBDA_NAME", None)
+from api.schemas import SubmitQueryRequest, UploadResponse
+from core.settings import DEFAULT_REGION, RESEARCH_DOC_S3
+from models.query import QueryModel
+from services.document_index_service import populate_data
+from services.query_service import get_query, submit_query
 
-# AWS S3 Configuration
-s3_bucket_name = os.environ.get("RESEARCH_DOC_S3")
-s3_region = "ap-south-1"
 
-# Initialize S3 Client
-s3_client = boto3.client("s3", region_name=s3_region)
-
-app = FastAPI()
-handler = Mangum(app)  # Entry point for AWS Lambda.
-
-# Configure logging
-logger = logging.getLogger()
+logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
-
-class SubmitQueryRequest(BaseModel):
-    query_text: str
+app = FastAPI()
+handler = Mangum(app)
+s3_client = boto3.client("s3", region_name=DEFAULT_REGION)
 
 
 @app.get("/")
@@ -42,82 +27,45 @@ def index():
 
 @app.get("/get_query")
 def get_query_endpoint(query_id: str) -> str | None:
-    query = QueryModel.get_item(query_id)
+    query = get_query(query_id)
+    if query is None:
+        raise HTTPException(status_code=404, detail=f"Query '{query_id}' not found.")
     if query.is_complete:
         return query.answer_text
     return None
 
 
-@app.post("/upload-research-doc")
+@app.post("/upload-research-doc", response_model=UploadResponse)
 def upload_doc(file: UploadFile = File(...)):
+    if not RESEARCH_DOC_S3:
+        raise HTTPException(status_code=500, detail="RESEARCH_DOC_S3 is not configured.")
+
     try:
-        logging.info(f"uploading file {file.filename}")
-        # Upload file to S3
+        logger.info("Uploading file %s to bucket %s", file.filename, RESEARCH_DOC_S3)
         file_content = file.file.read()
         s3_client.put_object(
-            Bucket=s3_bucket_name,
+            Bucket=RESEARCH_DOC_S3,
             Key=file.filename,
             Body=file_content,
-            ContentType=file.content_type
+            ContentType=file.content_type,
         )
-        logging.info("Populating database....")
-        populate_data()
-        logging.info("Populating database....Ran successfully")
-        return {
-            "message": f"File '{file.filename}' uploaded successfully.",
-            "status": "success"
-        }
-    
-    except HTTPException as e:
-        logging.error(f"HTTP Error: {e.detail}")
-        raise e
-    
-    except Exception as e:
-        logging.error(f"Unexpected error: {str(e)}")
+        populate_data(reset=False)
+        return UploadResponse(
+            message=f"File '{file.filename}' uploaded successfully.",
+            status="success",
+        )
+    except HTTPException:
+        raise
+    except Exception as error:
+        logger.exception("upload-research-doc failed: %s", error)
         raise HTTPException(status_code=500, detail="Internal Server Error")
-
 
 
 @app.post("/submit_query")
 def submit_query_endpoint(request: SubmitQueryRequest) -> QueryModel:
-    # Create the query item, and put it into the data-base.
-    new_query = QueryModel(query_text=request.query_text)
-
-    if WORKER_LAMBDA_NAME:
-        # Make an async call to the worker (the RAG/AI app).
-        new_query.put_item()
-        invoke_worker(new_query)
-    else:
-        # Make a synchronous call to the worker (the RAG/AI app).
-        query_response = query_rag(request.query_text)
-        new_query.answer_text = query_response.response_text
-        new_query.sources = query_response.sources
-        new_query.is_complete = True
-        new_query.expiry = create_expiry()
-        new_query.put_item()
-
-    return new_query
-
-
-def invoke_worker(query: QueryModel):
-    # Initialize the Lambda client
-    lambda_client = boto3.client("lambda")
-
-    # Get the QueryModel as a dictionary.
-    payload = query.model_dump()
-
-    # Invoke another Lambda function asynchronously
-    response = lambda_client.invoke(
-        FunctionName=WORKER_LAMBDA_NAME,
-        InvocationType="Event",
-        Payload=json.dumps(payload),
-    )
-
-    logging.info(f"✅ Worker Lambda invoked: {response}")
+    return submit_query(request.query_text)
 
 
 if __name__ == "__main__":
-    # Run this as a server directly.
-    port = 8000
-    print(f"Running the FastAPI server on port {port}.")
-    uvicorn.run("app_api_handler:app", host="0.0.0.0", port=port)
+    uvicorn.run("app_api_handler:app", host="0.0.0.0", port=8000)
+

@@ -20,7 +20,7 @@ env:
   tf_version: '1.5.7'
   tf_working_dir_app: './infra-deploy/rag-lambda'
   aws_region: 'ap-south-1'
-  environment: 'prod'
+  environment: ${{ github.event.inputs.env || 'prod' }}
 
 jobs:
   terraform:
