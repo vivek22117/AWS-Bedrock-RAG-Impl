@@ -24,7 +24,7 @@ A Retrieval-Augmented Generation (RAG) API on AWS. Documents in an S3 bucket are
 | Embeddings | Amazon Bedrock `amazon.titan-embed-text-v2:0` |
 | LLM | Amazon Bedrock `anthropic.claude-3-haiku-20240307-v1:0` |
 | Document loading | LangChain `S3DirectoryLoader` (uses `unstructured[pdf]`) |
-| Persistence | DynamoDB (query/answer records with TTL), S3 (source documents) |
+| Persistence | DynamoDB (query/answer records; TTL is configured but does not fire, see [Known limitations](#known-limitations)), S3 (source documents) |
 | Infrastructure | Terraform (>= 1.5.7) with an S3 backend and DynamoDB state locking; Docker provider for image build/push to ECR |
 | CI/CD | GitHub Actions |
 | Default region | `ap-south-1` |
@@ -63,10 +63,10 @@ flowchart LR
    - It retrieves the top 3 chunks.
    - It builds the prompt *"Answer the question based only on the following context: … Answer the question based on the above context: {question}"* and calls Claude 3 Haiku through `ChatBedrock`.
 
-   The `sources` returned are the chunk IDs (`<source>:<page>:<chunk index>`).
+   The `sources` returned are the chunk IDs (`<source>:<page>:<chunk index>`). With the S3 loader this is in practice `s3://<bucket>/<key>:None:<index>`.
 3. **Poll for the answer.** `GET /get_query?query_id=<id>` returns `answer_text` once the record is complete, and `null` while it is still pending.
 4. **Upload a document.** `POST /upload-research-doc` (multipart `file`) writes the file into the S3 bucket named by `RESEARCH_DOC_S3`. Uploading does **not** re-index anything. The vector store only changes when `populate_database.py` is run again and the image is rebuilt.
-5. **Expiry.** Each DynamoDB record gets an `expiry` attribute set to 365 days from creation, as a Unix timestamp string. The table's TTL is configured on `expiry`.
+5. **Expiry.** Each DynamoDB record gets an `expiry` attribute set to 365 days from creation, as a Unix timestamp string. The table's TTL is configured on `expiry`, but because the value is stored as a String rather than a Number, DynamoDB never expires these records (see [Known limitations](#known-limitations)).
 
 ### API surface
 
@@ -144,7 +144,7 @@ Set the environment variables that the code reads:
 export RESEARCH_DOC_S3=<your-research-doc-bucket>   # bucket name, no s3:// prefix
 export TABLE_NAME=<your-dynamodb-table>             # partition key: requestId (S)
 export REGION=ap-south-1                            # region used for Bedrock embeddings
-export AWS_REGION=ap-south-1                        # region used by boto3 defaults (DynamoDB, ChatBedrock)
+export AWS_DEFAULT_REGION=ap-south-1                # region used by boto3 defaults (DynamoDB, ChatBedrock)
 ```
 
 ### Populate the vector store from PDFs
@@ -152,7 +152,7 @@ export AWS_REGION=ap-south-1                        # region used by boto3 defau
 `populate_database.py` loads **every object in the `RESEARCH_DOC_S3` bucket** with `S3DirectoryLoader`; it does not read local files. It then does the following:
 
 1. Splits the documents into 600-character chunks with a 120-character overlap.
-2. Gives each chunk the ID `<source>:<page>:<index>`.
+2. Gives each chunk the ID `<source>:<page>:<index>`. `S3DirectoryLoader` emits one document per object with no `page` metadata, so in practice the ID is `s3://<bucket>/<key>:None:<index>`, with the index counting across the whole file.
 3. Embeds the chunks with Titan v2.
 4. Adds any chunks not already present to the Chroma DB at `src/data/chroma`. This path is relative to the working directory, so run the script from `pdf-bot/`.
 
@@ -217,7 +217,7 @@ Each directory under `infra-deploy/` is a separate Terraform root with its own s
 | # | Stack | Creates | State key |
 | --- | --- | --- | --- |
 | 1 | `infra-deploy/app-ecr` | ECR repository (`repo_name`), scan on push, lifecycle policy keeping `max_image_count` images | `state/<env>/dd-sol-rag-ecr/terraform.tfstate` |
-| 2 | `infra-deploy/rag-lambda` | Builds `pdf-bot/` with Docker and pushes it to ECR with a timestamp tag. Creates the DynamoDB table `<env>-dd-sol-rag-usr-request-table` (hash key `requestId`, TTL on `expiry`, provisioned 2 RCU/2 WCU), the Lambdas `<env>-rag-processor` and `<env>-rag-api` with IAM roles and log groups, and uploads a source zip to the artifact bucket | `state/<env>/dd-sol-rag/terraform.tfstate` |
+| 2 | `infra-deploy/rag-lambda` | Builds `pdf-bot/` with Docker and pushes it to ECR with a timestamp tag. Creates the DynamoDB table `<env>-dd-sol-rag-usr-request-table` (hash key `requestId`, TTL on `expiry` (ineffective, see Known limitations), provisioned 2 RCU/2 WCU), the Lambdas `<env>-rag-processor` and `<env>-rag-api` with IAM roles and log groups, and uploads a source zip to the artifact bucket | `state/<env>/dd-sol-rag/terraform.tfstate` |
 | 3 | `infra-deploy/api` | Regional REST API `<env>-rag-api-api` with `POST /submit_query` and `POST /upload-research-doc` (AWS_PROXY to `<env>-rag-api`). Also an `OPTIONS` CORS mock on `/submit_query`, API Gateway CloudWatch logging role, usage plan (burst 500, rate 50), custom domain with base path `api`, and Route 53 `A` alias | `state/<env>/dd-sol-rag-api/terraform.tfstate` |
 
 ### Prerequisites that live outside this repo
@@ -248,7 +248,7 @@ When you create `test.tfvars` or `qa.tfvars`, update at least the `Env` tag in `
 
 ### Commands
 
-The backend configs do not contain the bucket name, so pass it at `init` time. These are the same arguments the GitHub workflows use:
+The backend configs do not contain the bucket name, so pass it at `init` time. These are the same arguments the GitHub workflows use. Note that `rag-lambda` will fail to plan until the source zip path issue under [Known limitations](#known-limitations) is addressed:
 
 ```bash
 ENV=prod                      # test | qa | prod
@@ -284,7 +284,7 @@ All workflows live in `.github/workflows/`.
 | `ecr-infra-pipeline.yml` (ECR Repo Infra Pipeline) | Manual (`workflow_dispatch`) | Runs Terraform in `infra-deploy/app-ecr` for the `env` input: init → validate → plan → apply when the plan has changes (`action=Create`), or destroy (`action=Destroy`) |
 | `rag-app-pipeline.yml` (RAG Lambda Resources Pipeline) | Manual | Terraform in `infra-deploy/rag-lambda`: init → validate → plan → apply (`Create`), or destroy (`Destroy`) |
 | `rag-api-pipeline.yml` (RAG API Resources Pipeline) | Manual | Terraform in `infra-deploy/api`: init → validate → plan → apply when the plan has changes (`Create`), or destroy (`Destroy`) |
-| `release-tag.yml` (New Release with Tag) | PR to `main` closed **and merged** | Bumps the latest semver tag. The bump level comes from a `release:<level>` PR label, defaulting to `minor`, and the first tag starts from `0.0.1`. Pushes the tag and creates a GitHub release |
+| `release-tag.yml` (New Release with Tag) | PR to `main` closed **and merged** | Bumps the latest semver tag. The bump level comes from a `release:<level>` PR label, defaulting to `minor`, and when no tag exists the bump starts from a baseline of `0.0.1`, so the first release is `0.1.0` by default. Pushes the tag and creates a GitHub release |
 | `add-labels.yml` | `pull_request_review` | Adds the `APPROVED` label |
 | `remove-labels.yml` | `pull_request` | Removes the `APPROVED` and `DEPLOY` labels |
 | `rebase-develop-on-push-to-main.yml` | Push to `main` | Rebases `develop` onto the new `main` head and force-pushes `develop` |
@@ -339,7 +339,7 @@ The following settings are hard-coded in the code, not read from the environment
 | Record expiry | 365 days | `helper.py` |
 | Local server port | `8000` | `app_api_handler.py` |
 
-`ChatBedrock` and the DynamoDB/Lambda clients use boto3's default region resolution (`AWS_REGION` / `AWS_DEFAULT_REGION` / profile). Inside Lambda, `AWS_REGION` is set automatically.
+`ChatBedrock` and the DynamoDB/Lambda clients use boto3's default region resolution (`AWS_DEFAULT_REGION` or the profile's `region`; boto3 does not read `AWS_REGION`). Inside Lambda, `AWS_DEFAULT_REGION` is set automatically.
 
 ### Terraform variables (from the committed `prod.tfvars`)
 
@@ -369,6 +369,7 @@ The following points describe what the code does today. Check them before relyin
 - **Processor Lambda entry point.** Both Lambdas use the same image, and the image's `CMD` is `app_api_handler.handler`. The Lambda module does not override the image command. As a result, `<env>-rag-processor` runs the FastAPI/Mangum handler, not `rag_processor.handler`. In addition, `rag_processor.handler` logs `query_item.id`, but `QueryModel` has no `id` field; its ID field is `query_id`. Finally, the processor Lambda is not given `TABLE_NAME`.
 - **`GET /get_query`** is not routed through API Gateway. Locally, an unknown `query_id` raises an error, because `get_item` returns `None` and the handler then reads `.is_complete` on it.
 - **IAM.** The Lambda policy (`aws-infra/lambda/policy-doc/lambda-access-policy.json`) has no `bedrock:InvokeModel` permission. On the research doc bucket it grants `s3:Get*` only under the `reg-broucher/*` prefix.
-- **Lambda source zip path.** `infra-deploy/rag-lambda/package.tf` archives `${path.module}/../pdf-bot`. From that root this resolves to `infra-deploy/pdf-bot`, not the repo's `pdf-bot/`. The Lambdas are image-based, so the zip is only uploaded to the artifact bucket.
+- **Lambda source zip path.** `infra-deploy/rag-lambda/package.tf` archives `${path.module}/../pdf-bot`. From that root this resolves to `infra-deploy/pdf-bot`, not the repo's `pdf-bot/`. That directory does not exist, and `archive_file` is read during plan, so `terraform plan` for `rag-lambda` (and the deploy loop and `rag-app-pipeline.yml`) fails with "could not archive missing directory" unless the path is created or `package.tf` is fixed. The Lambdas are image-based, so the zip itself is only uploaded to the artifact bucket.
+- **Record TTL never fires.** `helper.create_expiry()` returns `str(...)` and `QueryModel.expiry` is typed `str`, so `expiry` is written as a DynamoDB String attribute. DynamoDB TTL only acts on Number attributes, so no record is ever deleted.
 - **CORS.** The `OPTIONS` mock exists only on `/submit_query`, and it advertises `GET,OPTIONS` as the allowed methods.
 - **Environments.** The `test` and `qa` backend configs exist, but no `test.tfvars` or `qa.tfvars` is committed. The Lambda and API pipelines always target `prod`.
